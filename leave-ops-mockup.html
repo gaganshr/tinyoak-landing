@@ -1,0 +1,927 @@
+<title>Leave &amp; attendance ops</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A high-fidelity interactive mock-up of a next-generation HR leave and attendance system for the Tiny Oak / EFINE platform. Walk through the end-to-end leave request and regularization workflow, a geo-fenced camera check-in morning board with 9:15 reminder and 9:45 escalation emails and early-logout evidence capture, a payroll-style leave ledger, policy-change adjustments with notifications, and a nuanced leave policy configuration screen with a sticky ribbon and drill-down right panel. Also called leave ops, attendance ops, leave workflow prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: app shell — sticky brand+nav ribbon on top, a master/detail content
+   area below; drill-downs open in a right panel; config & ledger are two-pane. */
+:root{
+  --bg:#f3f5f3; --surface:#ffffff; --sunk:#eef1ee; --raise:#f8faf8;
+  --ink:#16201a; --muted:#5a6a60; --faint:#8a988f; --border:#dde3de;
+  --brand:#1f6b3b; --brand-ink:#17542e; --brand-soft:#e4f0e8;
+  --good:#2e7d46; --good-soft:#e4f1e8;
+  --warn:#b7791f; --warn-soft:#fbf1dc; --warn-line:#e4ba5c;
+  --crit:#c0392b; --crit-soft:#fae7e4; --crit-line:#e0a59d;
+  --info:#2f6fb0; --info-soft:#e4eef7;
+  --cam:#6b4bb0; --cam-soft:#ece4f6;
+  --shadow:0 1px 2px rgba(20,40,28,.06),0 6px 20px rgba(20,40,28,.07);
+  --shadow-lg:0 10px 40px rgba(20,40,28,.16);
+  --r-sm:7px; --r-md:11px; --r-lg:16px; --r-pill:999px;
+  --sans:'Inter',system-ui,sans-serif;
+  --disp:'Space Grotesk','Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1512; --surface:#161d19; --sunk:#111713; --raise:#1b231e;
+  --ink:#e6ede8; --muted:#9fb0a6; --faint:#6f8077; --border:#283029;
+  --brand:#4fb073; --brand-ink:#79c694; --brand-soft:#15291d;
+  --good:#4fb073; --good-soft:#15291d;
+  --warn:#e0b44a; --warn-soft:#2a2314; --warn-line:#5a4a22;
+  --crit:#e8776b; --crit-soft:#2c1715; --crit-line:#5a2a24;
+  --info:#6ba6de; --info-soft:#13212e; --cam:#b49ae6; --cam-soft:#201a2e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.6);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1512; --surface:#161d19; --sunk:#111713; --raise:#1b231e;
+  --ink:#e6ede8; --muted:#9fb0a6; --faint:#6f8077; --border:#283029;
+  --brand:#4fb073; --brand-ink:#79c694; --brand-soft:#15291d;
+  --good:#4fb073; --good-soft:#15291d;
+  --warn:#e0b44a; --warn-soft:#2a2314; --warn-line:#5a4a22;
+  --crit:#e8776b; --crit-soft:#2c1715; --crit-line:#5a2a24;
+  --info:#6ba6de; --info-soft:#13212e; --cam:#b49ae6; --cam-soft:#201a2e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--disp);margin:0;line-height:1.2;text-wrap:balance}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+a{color:var(--brand)}
+.mono{font-family:var(--mono)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ---- app shell ---- */
+.ribbon{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--border)}
+.ribbon-in{max-width:1180px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+.brandrow{display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:700;flex:none}
+.brandtxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brandtxt b{font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brandtxt span{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+.ribbon-sp{flex:1}
+.envpill{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand);border-radius:var(--r-pill);padding:3px 9px;letter-spacing:.06em}
+.themebtn{border:1px solid var(--border);background:var(--raise);color:var(--muted);border-radius:var(--r-sm);width:32px;height:30px;display:grid;place-items:center}
+.nav{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{scroll-snap-align:start;white-space:nowrap;border:1px solid transparent;background:none;color:var(--muted);font-weight:500;padding:7px 13px;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:7px}
+.nav button .nnum{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.nav button:hover{background:var(--sunk);color:var(--ink)}
+.nav button[aria-current="true"]{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.nav button[aria-current="true"] .nnum{color:var(--brand)}
+
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{display:flex;flex-direction:column;gap:18px}
+.phead{display:flex;flex-direction:column;gap:5px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--brand)}
+.phead h1{font-size:25px;letter-spacing:-.02em}
+.phead p{margin:0;color:var(--muted);max-width:68ch}
+
+/* ---- generic cards ---- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card-pad{padding:16px 18px}
+.sechd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:3px}
+.sechd h2{font-size:16px}
+.sechd .hint{font-size:12px;color:var(--faint);margin-left:auto}
+.lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;border:1px solid var(--border);border-radius:var(--r-pill);padding:2px 9px;background:var(--raise);color:var(--muted);white-space:nowrap}
+.chip.g{color:var(--good);background:var(--good-soft);border-color:transparent}
+.chip.w{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.chip.c{color:var(--crit);background:var(--crit-soft);border-color:var(--crit-line)}
+.chip.i{color:var(--info);background:var(--info-soft);border-color:transparent}
+.chip.cam{color:var(--cam);background:var(--cam-soft);border-color:transparent}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--faint)}
+.dot.g{background:var(--good)} .dot.w{background:var(--warn)} .dot.c{background:var(--crit)} .dot.i{background:var(--info)}
+.btn{border:1px solid var(--border);background:var(--raise);color:var(--ink);font-weight:500;border-radius:var(--r-sm);padding:7px 13px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{background:var(--sunk)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{padding:4px 10px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.avatar{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--disp);font-weight:600;font-size:12.5px;color:#fff}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--raise);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.stat .n{font-family:var(--disp);font-weight:700;font-size:23px;letter-spacing:-.01em}
+.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+
+/* ---- workflow (flow) ---- */
+.lanes{display:flex;flex-direction:column;gap:2px;overflow-x:auto}
+.lane{display:grid;grid-template-columns:132px repeat(5,minmax(132px,1fr));gap:8px;align-items:stretch;min-width:720px}
+.lane-h{display:grid;grid-template-columns:132px repeat(5,minmax(132px,1fr));gap:8px;min-width:720px;margin-bottom:6px}
+.lane-h .step-h{font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);text-align:center;padding:4px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.lane-h .step-h b{color:var(--brand);font-size:13px;font-family:var(--disp)}
+.lane-name{display:flex;align-items:center;gap:8px;padding:10px;font-weight:600;font-size:12.5px;background:var(--sunk);border-radius:var(--r-sm)}
+.lane-name .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;flex:none;color:#fff;font-size:12px}
+.node{border:1px solid var(--border);background:var(--raise);border-radius:var(--r-sm);padding:9px 10px;font-size:12px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.node.on{border-color:var(--brand);background:var(--brand-soft)}
+.node.empty{background:transparent;border-style:dashed;border-color:var(--border);opacity:.5}
+.node b{font-size:12px;font-family:var(--disp);font-weight:600}
+.node .nt{color:var(--muted);font-size:11px;line-height:1.35}
+.node .tagnew{align-self:flex-start;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.06em;color:var(--cam);background:var(--cam-soft);border-radius:3px;padding:1px 5px}
+
+/* walkthrough timeline */
+.wt{display:flex;flex-direction:column;gap:0}
+.wt-row{display:grid;grid-template-columns:30px 1fr;gap:12px;position:relative}
+.wt-rail{display:flex;flex-direction:column;align-items:center}
+.wt-rail .b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;flex:none;z-index:1}
+.wt-rail .line{width:2px;flex:1;background:var(--border);min-height:14px}
+.wt-row:last-child .line{display:none}
+.wt-body{padding-bottom:16px;min-width:0}
+.wt-body h4{font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wt-body p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.wt-meta{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.03em}
+
+/* ---- morning board ---- */
+.scrub{display:flex;flex-direction:column;gap:10px}
+.scrub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clock{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.scrub input[type=range]{width:100%;accent-color:var(--brand)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.ticks span{position:relative}
+.ticks .hot{color:var(--crit);font-weight:600}
+.ticks .warm{color:var(--warn);font-weight:600}
+.board{display:flex;flex-direction:column;gap:7px}
+.prow{display:grid;grid-template-columns:34px 1fr auto;gap:11px;align-items:center;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);cursor:pointer;transition:border-color .15s}
+.prow:hover{border-color:var(--brand)}
+.prow .pn{font-weight:600;font-size:13px;min-width:0}
+.prow .ps{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prow .pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.statetag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.03em;padding:3px 8px;border-radius:var(--r-pill);white-space:nowrap}
+.st-in{color:var(--good);background:var(--good-soft)}
+.st-late{color:var(--warn);background:var(--warn-soft)}
+.st-wait{color:var(--faint);background:var(--sunk)}
+.st-rem{color:var(--info);background:var(--info-soft)}
+.st-esc{color:var(--crit);background:var(--crit-soft)}
+.st-leave{color:var(--cam);background:var(--cam-soft)}
+
+/* ---- right drawer ---- */
+.scrim{position:fixed;inset:0;background:rgba(10,20,14,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,94vw);background:var(--surface);z-index:90;box-shadow:var(--shadow-lg);transform:translateX(102%);transition:transform .24s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding-right:env(safe-area-inset-right,0px)}
+.drawer.show{transform:none}
+.dhd{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:flex-start;gap:11px;z-index:2}
+.dhd .x{margin-left:auto;border:1px solid var(--border);background:var(--raise);border-radius:var(--r-sm);width:30px;height:30px;display:grid;place-items:center;color:var(--muted);flex:none}
+.dbody{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.dbody h4{font-size:13px}
+
+/* camera viewfinder */
+.view{position:relative;border-radius:var(--r-md);overflow:hidden;background:linear-gradient(160deg,#243b2d,#16261c);aspect-ratio:4/3;display:grid;place-items:center}
+.view .frame{position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.35);border-radius:10px}
+.view .rec{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:var(--r-pill)}
+.view .rec .d{width:7px;height:7px;border-radius:50%;background:#ff5a4d;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.view .geo{position:absolute;bottom:10px;left:10px;right:10px;font-family:var(--mono);font-size:9.5px;color:rgba(255,255,255,.9);background:rgba(0,0,0,.4);padding:4px 8px;border-radius:7px;display:flex;justify-content:space-between;gap:8px}
+.view svg{width:44%;opacity:.85}
+.kv{display:flex;flex-direction:column;gap:7px}
+.kvr{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border)}
+.kvr:last-child{border-bottom:0}
+.kvr .k{color:var(--muted)}
+.kvr .v{font-weight:500;text-align:right}
+
+/* ---- ledger ---- */
+.two{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.listcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.listsearch{padding:10px;border-bottom:1px solid var(--border)}
+.listsearch input{width:100%;border:1px solid var(--border);background:var(--raise);border-radius:var(--r-sm);padding:7px 10px;color:var(--ink);font-family:inherit;font-size:13px}
+.plist{max-height:560px;overflow-y:auto}
+.pitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);width:100%;background:none;border-left:3px solid transparent;text-align:left;color:var(--ink)}
+.pitem:hover{background:var(--sunk)}
+.pitem[aria-current="true"]{background:var(--brand-soft);border-left-color:var(--brand)}
+.pitem .nm{font-weight:600;font-size:13px}
+.pitem .dp{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.pitem .bal{margin-left:auto;font-family:var(--mono);font-weight:600;font-size:12.5px;color:var(--brand)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);text-align:right;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
+.tbl td:first-child{text-align:left}
+.tbl tr:hover td{background:var(--raise)}
+.tbl .evt{display:flex;flex-direction:column;gap:1px}
+.tbl .evt b{font-weight:600;font-size:12.5px}
+.tbl .evt span{font-size:10.5px;color:var(--faint)}
+.tbl .cr{color:var(--good);font-weight:600}
+.tbl .dr{color:var(--crit);font-weight:600}
+.tbl .run{font-weight:700}
+.tbl tfoot td{background:var(--sunk);font-weight:700;border-bottom:0}
+.tblwrap{overflow-x:auto}
+.ledhd{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---- policy ---- */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diffcol{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.diffcol .dh{padding:8px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.diffcol.old .dh{background:var(--sunk);color:var(--muted)}
+.diffcol.new .dh{background:var(--brand-soft);color:var(--brand-ink)}
+.diffcol .db{padding:12px}
+.diffcol .big{font-family:var(--disp);font-weight:700;font-size:21px}
+.affrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.affrow:last-child{border-bottom:0}
+.delta.up{color:var(--good);font-weight:600}
+.delta.dn{color:var(--crit);font-weight:600}
+.notif{border:1px solid var(--border);border-radius:var(--r-md);background:var(--raise);padding:12px 14px;font-size:12.5px}
+.notif .nf{font-family:var(--mono);font-size:10px;color:var(--faint);margin-bottom:6px}
+
+/* ---- config ---- */
+.cfg-ribbon{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow);position:sticky;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:30}
+.cfg-ribbon input{border:1px solid var(--border);background:var(--raise);border-radius:var(--r-sm);padding:6px 10px;color:var(--ink);font-family:inherit;font-size:13px;min-width:160px;flex:1}
+.cfg-ribbon .saved{font-family:var(--mono);font-size:10.5px;color:var(--good);display:flex;align-items:center;gap:5px}
+.cfg-sections{display:flex;flex-direction:column;gap:3px}
+.cfg-sec{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);width:100%;text-align:left;color:var(--ink);border-left:3px solid transparent}
+.cfg-sec:hover{background:var(--sunk)}
+.cfg-sec[aria-current="true"]{background:var(--brand-soft);border-left-color:var(--brand)}
+.cfg-sec .ci{width:28px;height:28px;border-radius:7px;background:var(--sunk);display:grid;place-items:center;flex:none;font-size:14px}
+.cfg-sec[aria-current="true"] .ci{background:var(--surface)}
+.cfg-sec .ct{min-width:0}
+.cfg-sec .ct b{font-size:13px;font-weight:600;display:block}
+.cfg-sec .ct span{font-size:11px;color:var(--faint)}
+.cfg-sec .cc{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--brand);font-weight:600}
+.detail{display:flex;flex-direction:column;gap:14px}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--border)}
+.rule:last-child{border-bottom:0}
+.rule .rt{min-width:0;flex:1}
+.rule .rt b{font-size:13.5px;font-weight:600;display:block}
+.rule .rt p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.rule .rt .ex{margin-top:7px;font-family:var(--mono);font-size:10.5px;color:var(--info);background:var(--info-soft);border-radius:6px;padding:5px 8px;display:inline-block}
+/* toggle */
+.sw{--w:40px;position:relative;width:var(--w);height:23px;flex:none;margin-top:2px}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw .tk{position:absolute;inset:0;background:var(--border);border-radius:var(--r-pill);transition:background .18s}
+.sw .tk::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.sw input:checked+.tk{background:var(--brand)}
+.sw input:checked+.tk::after{transform:translateX(17px)}
+.sw input:focus-visible+.tk{outline:2px solid var(--brand);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;flex:none}
+.seg button{border:0;background:var(--raise);color:var(--muted);padding:5px 11px;font-size:12px;font-weight:500;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.daypick{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.daypick button{width:34px;height:30px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--raise);color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:600}
+.daypick button[aria-pressed="true"]{background:var(--crit-soft);border-color:var(--crit-line);color:var(--crit)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;flex:none}
+.stepper button{border:0;background:var(--raise);color:var(--ink);width:30px;height:30px;font-weight:700}
+.stepper .val{min-width:46px;text-align:center;font-family:var(--mono);font-weight:600;font-size:13px}
+
+.callout{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-md);padding:11px 13px;font-size:12.5px}
+.callout.brand{background:var(--brand-soft);color:var(--brand-ink)}
+.callout.warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)}
+.callout .ci{flex:none;font-size:15px;margin-top:1px}
+.muted{color:var(--muted)}
+.tiny{font-size:11px}
+.req{color:var(--crit)}
+
+/* modal */
+.modal-scrim{position:fixed;inset:0;background:rgba(10,20,14,.5);z-index:100;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .18s}
+.modal-scrim.show{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:min(460px,96vw);max-height:90vh;overflow-y:auto;transform:translateY(10px) scale(.98);transition:transform .18s}
+.modal-scrim.show .modal{transform:none}
+.mhd{padding:16px 18px 0;display:flex;flex-direction:column;gap:3px}
+.mbody{padding:14px 18px 18px;display:flex;flex-direction:column;gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field textarea,.field select{border:1px solid var(--border);background:var(--raise);border-radius:var(--r-sm);padding:8px 10px;color:var(--ink);font-family:inherit;font-size:13px;width:100%;resize:vertical}
+.drop{border:1.5px dashed var(--border);border-radius:var(--r-md);padding:18px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer}
+.drop.has{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.mactions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+
+.footnote{text-align:center;color:var(--faint);font-size:11.5px;font-family:var(--mono);padding-top:8px}
+
+@media(max-width:860px){
+  .two{grid-template-columns:1fr}
+  .grid-2,.diff{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .cfg-ribbon{top:calc(env(safe-area-inset-top,0px) + 150px)}
+}
+@media(max-width:460px){
+  .grid-3{grid-template-columns:1fr}
+  .phead h1{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="ribbon">
+  <div class="ribbon-in">
+    <div class="brandrow">
+      <div class="logo">T</div>
+      <div class="brandtxt"><b>Tiny Oak · People Ops</b><span>LEAVE &amp; ATTENDANCE — PROTOTYPE</span></div>
+      <div class="ribbon-sp"></div>
+      <span class="envpill">MOCK-UP</span>
+      <button class="themebtn" id="themebtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <button data-go="flow"><span class="nnum">01</span>Request flow</button>
+      <button data-go="morning"><span class="nnum">02</span>Geo check-in</button>
+      <button data-go="ledger"><span class="nnum">03</span>Leave ledger</button>
+      <button data-go="policy"><span class="nnum">04</span>Policy changes</button>
+      <button data-go="config"><span class="nnum">05</span>Configuration</button>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===================== 01 · FLOW ===================== -->
+  <section class="page" id="pg-flow" hidden>
+    <div class="phead">
+      <span class="eyebrow">01 — End-to-end workflow</span>
+      <h1>Attendance leads, paperwork follows</h1>
+      <p>Today attendance is reconciled at month-end and actions are cued from it after the fact. The new flow flips that: the geo-fenced check-in is the live signal, and it opens the right request the moment a day looks off — so nothing waits for payroll to find it.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat"><span class="n tnum">0</span><span class="k">Month-end surprises</span></div>
+      <div class="stat"><span class="n tnum">&lt;2h</span><span class="k">Signal → request opened</span></div>
+      <div class="stat"><span class="n tnum">100%</span><span class="k">Days with evidence</span></div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="sechd"><h2>Who does what, and when</h2><span class="hint">green = automated · purple = new this release</span></div>
+      <div class="lanes">
+        <div class="lane-h">
+          <div></div>
+          <div class="step-h"><b>Signal</b>daily check-in</div>
+          <div class="step-h"><b>Capture</b>request opens</div>
+          <div class="step-h"><b>Manager</b>approve / query</div>
+          <div class="step-h"><b>Finance</b>ledger + pay</div>
+          <div class="step-h"><b>Record</b>closed</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <!-- employee lane -->
+          <div class="lane">
+            <div class="lane-name"><span class="ic" style="background:var(--info)">E</span>Employee</div>
+            <div class="node on"><b>Check in</b><span class="nt">Geo + camera, on-site by 9:00</span></div>
+            <div class="node"><b>Explain</b><span class="nt">Draft is pre-filled; add reason + evidence</span><span class="tagnew">PRE-FILLED</span></div>
+            <div class="node empty">—</div>
+            <div class="node empty">—</div>
+            <div class="node"><b>Notified</b><span class="nt">Balance &amp; ledger updated</span></div>
+          </div>
+          <!-- system lane -->
+          <div class="lane">
+            <div class="lane-name"><span class="ic" style="background:var(--brand)">S</span>System</div>
+            <div class="node on"><b>Watch</b><span class="nt">9:15 reminder · 9:45 escalation</span><span class="tagnew">LIVE</span></div>
+            <div class="node on"><b>Open request</b><span class="nt">Missing / short / early-out → draft created</span><span class="tagnew">AUTO</span></div>
+            <div class="node"><b>Route</b><span class="nt">To manager with context</span></div>
+            <div class="node"><b>Post to ledger</b><span class="nt">Debit/credit on approval</span><span class="tagnew">AUTO</span></div>
+            <div class="node"><b>Archive</b><span class="nt">Evidence retained</span></div>
+          </div>
+          <!-- manager lane -->
+          <div class="lane">
+            <div class="lane-name"><span class="ic" style="background:var(--warn)">M</span>Manager</div>
+            <div class="node empty">—</div>
+            <div class="node empty">—</div>
+            <div class="node on"><b>Decide</b><span class="nt">Approve, query, or convert to LWP</span></div>
+            <div class="node empty">—</div>
+            <div class="node empty">—</div>
+          </div>
+          <!-- finance lane -->
+          <div class="lane">
+            <div class="lane-name"><span class="ic" style="background:var(--good)">F</span>Finance</div>
+            <div class="node empty">—</div>
+            <div class="node empty">—</div>
+            <div class="node empty">—</div>
+            <div class="node on"><b>Settle</b><span class="nt">Only exceptions surface here</span></div>
+            <div class="node empty">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-pad">
+        <div class="sechd"><h2>A short day, walked through</h2></div>
+        <p class="muted tiny" style="margin:0 0 12px">Priya logs out at 1:40 PM after 4h 40m. Here's what the system does — no month-end clean-up needed.</p>
+        <div class="wt" id="walk"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="sechd"><h2>What's different</h2></div>
+        <div class="kv">
+          <div class="kvr"><span class="k">Trigger</span><span class="v">Live check-in <span class="muted">(was month-end sheet)</span></span></div>
+          <div class="kvr"><span class="k">Who starts the request</span><span class="v">System, pre-filled <span class="muted">(was employee, from memory)</span></span></div>
+          <div class="kvr"><span class="k">Evidence</span><span class="v">Mandatory at the event <span class="muted">(was optional, later)</span></span></div>
+          <div class="kvr"><span class="k">Manager load</span><span class="v">Only real exceptions <span class="muted">(was every row)</span></span></div>
+          <div class="kvr"><span class="k">Finance</span><span class="v">Ledger auto-posts <span class="muted">(was manual tally)</span></span></div>
+          <div class="kvr"><span class="k">Dispute window</span><span class="v">Same day <span class="muted">(was 30+ days)</span></span></div>
+        </div>
+        <div class="callout brand" style="margin-top:14px"><span class="ci">◆</span><div>Every state here is already modelled in the leave engine (<span class="mono">draft → with manager → with finance → approved → paid</span>). This release just moves the <b>trigger</b> to the front of the day.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · MORNING ===================== -->
+  <section class="page" id="pg-morning" hidden>
+    <div class="phead">
+      <span class="eyebrow">02 — Geo-fenced check-in</span>
+      <h1>The 9 AM board</h1>
+      <p>Everyone checks in from inside the office geo-fence with the camera on. If someone hasn't by 9:15 they get a nudge; by 9:45 it escalates to them and their manager. Drag the clock to watch the morning unfold.</p>
+    </div>
+
+    <div class="card card-pad scrub">
+      <div class="scrub-top">
+        <div class="clock" id="clock">09:00</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="counts"></div>
+      </div>
+      <input type="range" id="timeslider" min="540" max="600" step="1" value="540" aria-label="Time of morning">
+      <div class="ticks">
+        <span>9:00</span><span class="warm">9:15 · reminder</span><span>9:30</span><span class="hot">9:45 · escalation</span><span>10:00</span>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="grid-2">
+      <div class="card card-pad">
+        <div class="sechd"><h2>Early logout, caught in the moment</h2></div>
+        <p class="muted tiny" style="margin:0 0 10px">When someone ends the day inside the fence before 9h, they can't just leave — the app asks why, right there, and won't submit without evidence.</p>
+        <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--warn-line);background:var(--warn-soft);border-radius:var(--r-md)">
+          <div class="avatar" style="background:#8a5fc0">PN</div>
+          <div style="min-width:0;flex:1"><div style="font-weight:600;font-size:13px">Priya Nair</div><div class="tiny" style="color:var(--warn)">Logging out · 4h 40m today · 3h 20m short</div></div>
+          <button class="btn pri sm" id="openLogout">Log out early…</button>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <div class="sechd"><h2>How the fence works</h2></div>
+        <div class="kv">
+          <div class="kvr"><span class="k">Location</span><span class="v">Within 120 m of office <span class="chip cam" style="margin-left:6px">geo ✓</span></span></div>
+          <div class="kvr"><span class="k">Identity</span><span class="v">Live camera selfie <span class="chip cam" style="margin-left:6px">cam ✓</span></span></div>
+          <div class="kvr"><span class="k">9:15 AM</span><span class="v">Reminder email to the person</span></div>
+          <div class="kvr"><span class="k">9:45 AM</span><span class="v">Stinker — person + manager</span></div>
+          <div class="kvr"><span class="k">Early out</span><span class="v">Approval/intimation + evidence</span></div>
+          <div class="kvr"><span class="k">Field / client visit</span><span class="v">Pre-approved fence waiver</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · LEDGER ===================== -->
+  <section class="page" id="pg-ledger" hidden>
+    <div class="phead">
+      <span class="eyebrow">03 — Leave ledger</span>
+      <h1>Every day, double-entry</h1>
+      <p>Balances are no longer a mystery number. Like the payroll ledger, each person has a running leave account: an opening balance, monthly accruals as credits, and every withdrawal or adjustment as a debit — each line traceable to its source.</p>
+    </div>
+    <div class="two">
+      <div class="listcard">
+        <div class="listsearch"><input type="search" id="ledSearch" placeholder="Search people…" aria-label="Search people"></div>
+        <div class="plist" id="ledList"></div>
+      </div>
+      <div class="listcard" id="ledDetail"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 · POLICY ===================== -->
+  <section class="page" id="pg-policy" hidden>
+    <div class="phead">
+      <span class="eyebrow">04 — Policy changes</span>
+      <h1>Change the rule, settle the books</h1>
+      <p>When a policy changes, balances shouldn't drift out of sync. A change runs as a batch: it shows exactly who is affected, the adjustment posted to each ledger, and the note everyone receives — all previewed before you commit.</p>
+    </div>
+
+    <div class="card card-pad">
+      <div class="sechd"><h2>Proposed change</h2><span class="chip w">Draft</span></div>
+      <p class="muted tiny" style="margin:0 0 12px">Casual leave annual grant raised from 6 to 8 days, effective 1 Jan 2027. Pro-rated for the current year.</p>
+      <div class="diff">
+        <div class="diffcol old"><div class="dh">Current</div><div class="db"><div class="lbl">CL annual grant</div><div class="big tnum">6.0 <span class="muted" style="font-size:12px;font-weight:400">days / yr</span></div></div></div>
+        <div class="diffcol new"><div class="dh">Proposed</div><div class="db"><div class="lbl">CL annual grant</div><div class="big tnum" style="color:var(--brand)">8.0 <span class="muted" style="font-size:12px;font-weight:400">days / yr</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-pad">
+        <div class="sechd"><h2>Impact preview</h2><span class="hint">45 people · +90.0 days total</span></div>
+        <div id="affList"></div>
+      </div>
+      <div class="card card-pad">
+        <div class="sechd"><h2>What each person gets</h2></div>
+        <div class="notif">
+          <div class="nf">EMAIL · auto-sent on commit</div>
+          <b style="font-family:var(--disp)">Your casual leave balance went up by 2 days</b>
+          <p class="muted" style="margin:7px 0 0;font-size:12px">Hi Asha — from 1 Jan 2027 our casual leave grant is 8 days a year (up from 6). We've added <b>+2.0 days</b> to your balance. Your ledger shows this as <span class="mono tiny">POLICY-2027-CL</span>. New balance: <b>7.0 days</b>.</p>
+        </div>
+        <div class="kv" style="margin-top:12px">
+          <div class="kvr"><span class="k">Ledger entry</span><span class="v mono tiny">credit · POLICY-2027-CL</span></div>
+          <div class="kvr"><span class="k">Effective</span><span class="v">1 Jan 2027</span></div>
+          <div class="kvr"><span class="k">Reversible</span><span class="v">Yes — one-click rollback</span></div>
+          <div class="kvr"><span class="k">Audit</span><span class="v">Who, when, before/after</span></div>
+        </div>
+        <div class="mactions" style="margin-top:14px">
+          <button class="btn sm">Save draft</button>
+          <button class="btn pri sm" id="commitPolicy">Commit &amp; notify 45</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 · CONFIG ===================== -->
+  <section class="page" id="pg-config" hidden>
+    <div class="phead">
+      <span class="eyebrow">05 — Configuration</span>
+      <h1>Leave policy, without the scroll</h1>
+      <p>Every rule lives behind a section on the left; the detail opens on the right. The ribbon stays with you to search and save. Set up the nuanced things — sandwiched weekends, blackout days, team caps — without touching a spreadsheet.</p>
+    </div>
+
+    <div class="cfg-ribbon">
+      <input type="search" id="cfgSearch" placeholder="Search rules — e.g. “sandwich”, “Friday”, “50%”…" aria-label="Search rules">
+      <span class="muted tiny mono" id="cfgDirty" hidden>● unsaved</span>
+      <span class="saved" id="cfgSaved">✓ All changes saved</span>
+      <button class="btn pri sm" id="cfgSave">Save</button>
+    </div>
+
+    <div class="two" style="margin-top:2px">
+      <div class="cfg-sections" id="cfgSecs"></div>
+      <div class="card card-pad detail" id="cfgDetail"></div>
+    </div>
+  </section>
+
+  <div class="footnote">Interactive mock-up · data is illustrative · Tiny Oak People Ops</div>
+</main>
+
+<!-- right drawer (morning person) -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<!-- early logout modal -->
+<div class="modal-scrim" id="logoutModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+    <div class="mhd">
+      <span class="eyebrow">Early logout · inside fence</span>
+      <h3 id="lmTitle">Heading out before 9 hours?</h3>
+      <p class="muted tiny" style="margin:0">4h 40m logged · 3h 20m short. Tell us why and attach proof — this goes to your manager now, not at month-end.</p>
+    </div>
+    <div class="mbody">
+      <div class="field">
+        <span class="lbl">This is <span class="req">*</span></span>
+        <div class="seg" id="lmKind" role="group" aria-label="Request type">
+          <button aria-pressed="true" data-k="approval">Approval needed</button>
+          <button aria-pressed="false" data-k="intimation">Just intimation</button>
+          <button aria-pressed="false" data-k="half">Half-day leave</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="lmReason">Reason <span class="req">*</span></label>
+        <textarea id="lmReason" rows="3" placeholder="e.g. Doctor's appointment, back by tomorrow 9 AM"></textarea>
+      </div>
+      <div class="field">
+        <span class="lbl">Evidence <span class="req">*</span> <span class="muted" style="text-transform:none;letter-spacing:0">— photo, prescription, or ticket</span></span>
+        <label class="drop" id="lmDrop" for="lmFile" tabindex="0"><span id="lmDropTxt">Tap to attach · required to submit</span></label>
+        <input type="file" id="lmFile" hidden accept="image/*,.pdf">
+      </div>
+      <div class="callout warn tiny"><span class="ci">!</span><div>Without evidence this records as an <b>unexplained short day</b> and counts against attendance.</div></div>
+      <div class="mactions">
+        <button class="btn sm" id="lmCancel">Cancel</button>
+        <button class="btn pri sm" id="lmSubmit" disabled>Submit to manager</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- tiny helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const AV=['#1f6b3b','#2f6fb0','#b7791f','#8a5fc0','#c0392b','#2e7d46','#4a6fa5','#a0522d'];
+const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avColor=n=>AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
+
+/* ---------- theme ---------- */
+const root=document.documentElement;
+try{const t=localStorage.getItem('lo-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+$('#themebtn').onclick=()=>{
+  const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  const nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);
+  try{localStorage.setItem('lo-theme',nx);}catch(e){}
+};
+
+/* ---------- routing ---------- */
+const PAGES=['flow','morning','ledger','policy','config'];
+function show(p){
+  if(!PAGES.includes(p))p='flow';
+  PAGES.forEach(x=>{$('#pg-'+x).hidden=(x!==p);});
+  $$('#nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===p)));
+  if(location.hash.slice(1)!==p){try{history.replaceState(null,'',' #'+p);}catch(e){location.hash=p;}}
+  window.scrollTo({top:0});
+  if(p==='morning')renderBoard();
+}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.go);};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ================= 01 · walkthrough ================= */
+const WALK=[
+  {t:'1:40 PM',ic:'⏿',c:'var(--cam)',h:'Logout tapped inside the fence',p:'Camera + geo confirm it\'s Priya, at the office. 4h 40m logged — below the 9h day.',tag:'geo + cam'},
+  {t:'1:40 PM',ic:'✎',c:'var(--brand)',h:'Draft opens automatically',p:'A short-day request is pre-filled with the hours and today\'s date. Reason and evidence are required before it submits.',tag:'auto'},
+  {t:'1:41 PM',ic:'↑',c:'var(--info)',h:'Routed to manager with context',p:'Saswati sees the hours, the reason, the photo, and Priya\'s balance — in one card, not a spreadsheet row.'},
+  {t:'2:05 PM',ic:'✓',c:'var(--good)',h:'Approved as half-day CL',p:'One tap. The other half auto-marks present. No back-and-forth.'},
+  {t:'2:05 PM',ic:'▤',c:'var(--brand)',h:'Ledger posts the debit',p:'0.5 CL debited, running balance updated, entry tagged to this request. Finance sees nothing to reconcile.',tag:'auto'},
+];
+function renderWalk(){
+  const w=$('#walk');w.innerHTML='';
+  WALK.forEach(s=>{
+    const row=el('div','wt-row');
+    row.innerHTML=`<div class="wt-rail"><div class="b" style="background:${s.c}">${s.ic}</div><div class="line"></div></div>
+      <div class="wt-body"><h4>${s.h} ${s.tag?`<span class="chip cam tiny">${s.tag}</span>`:''}</h4><p>${s.p}</p><div class="wt-meta">${s.t}</div></div>`;
+    w.appendChild(row);
+  });
+}
+
+/* ================= 02 · morning board ================= */
+const TEAM=[
+  {n:'Arjun Mehta',d:'Design',in:532},      // 8:52 on time
+  {n:'Bhavna Rao',d:'Design',in:544},       // 9:04 slightly late
+  {n:'Chandni Shah',d:'Engineering',in:null,wait:true},
+  {n:'Deepak Nair',d:'Engineering',in:null,wait:true},
+  {n:'Esha Gupta',d:'Sales',leave:'On PL today'},
+  {n:'Farhan Ali',d:'Engineering',in:538},  // 8:58
+  {n:'Gauri Menon',d:'Finance',in:null,wait:true},
+  {n:'Hari Prasad',d:'Sales',field:true},   // client visit, waiver
+];
+function minToHHMM(m){const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+let NOW=540;
+function stateFor(p){
+  if(p.leave)return{tag:'On leave',cls:'st-leave',sub:p.leave,dot:'i'};
+  if(p.field)return{tag:'Field · waiver',cls:'st-leave',sub:'Client visit — fence waived',dot:'i'};
+  if(p.in!=null){
+    const late=p.in>540;
+    return{tag:late?'In · late':'In · on time',cls:late?'st-late':'st-in',sub:`Checked in ${minToHHMM(p.in)} · geo ✓ cam ✓`,dot:late?'w':'g'};
+  }
+  // not yet in
+  if(NOW>=585)return{tag:'Escalated 9:45',cls:'st-esc',sub:'Stinker sent · manager cc\'d',dot:'c'};
+  if(NOW>=555)return{tag:'Reminder 9:15',cls:'st-rem',sub:'Nudge emailed · awaiting check-in',dot:'i'};
+  return{tag:'Not in yet',cls:'st-wait',sub:'Window open till 9:15',dot:''};
+}
+function renderCounts(){
+  let inc=0,late=0,wait=0,esc=0;
+  TEAM.forEach(p=>{const s=stateFor(p);if(s.cls==='st-in')inc++;else if(s.cls==='st-late')late++;else if(s.cls==='st-esc')esc++;else if(s.cls==='st-wait'||s.cls==='st-rem')wait++;});
+  const c=$('#counts');c.innerHTML='';
+  const add=(n,t,cl)=>{const e=el('span','chip '+cl);e.innerHTML=`<b class="tnum">${n}</b>&nbsp;${t}`;c.appendChild(e);};
+  add(inc,'on time','g');add(late,'late','w');add(wait,'pending','i');add(esc,'escalated','c');
+}
+function renderBoard(){
+  $('#clock').textContent=minToHHMM(NOW);
+  const b=$('#board');b.innerHTML='';
+  TEAM.forEach((p,i)=>{
+    const s=stateFor(p);
+    const row=el('button','prow');row.type='button';
+    row.innerHTML=`<div class="avatar" style="background:${avColor(p.n)}">${initials(p.n)}</div>
+      <div style="min-width:0"><div class="pn">${p.n}</div><div class="ps"><span class="dot ${s.dot}"></span>${s.sub}</div></div>
+      <div class="pr"><span class="statetag ${s.cls}">${s.tag}</span></div>`;
+    row.onclick=()=>openPerson(p,s);
+    b.appendChild(row);
+  });
+  renderCounts();
+}
+$('#timeslider').oninput=e=>{NOW=+e.target.value;renderBoard();};
+
+/* person drawer */
+const scrim=$('#scrim'),drawer=$('#drawer');
+function closeDrawer(){scrim.classList.remove('show');drawer.classList.remove('show');drawer.setAttribute('aria-hidden','true');}
+scrim.onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
+function openPerson(p,s){
+  const inFence=p.in!=null||p.field;
+  const camOn=p.in!=null;
+  drawer.innerHTML=`
+    <div class="dhd">
+      <div class="avatar" style="background:${avColor(p.n)};width:40px;height:40px;font-size:15px">${initials(p.n)}</div>
+      <div style="min-width:0"><h3 style="font-size:16px">${p.n}</h3><div class="tiny mono" style="color:var(--faint)">${p.d}</div></div>
+      <button class="x" id="dx">✕</button>
+    </div>
+    <div class="dbody">
+      <div><span class="statetag ${s.cls}">${s.tag}</span></div>
+      <div class="view">
+        <div class="rec"><span class="d"></span>${camOn?'LIVE':'NO FEED'}</div>
+        <svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"><circle cx="32" cy="24" r="12"/><path d="M12 58c0-12 9-18 20-18s20 6 20 18" stroke-linecap="round"/></svg>
+        <div class="geo"><span>📍 ${inFence?'Office — 38 m':'Outside fence'}</span><span>${camOn?'Face match 99%':(p.field?'waiver':'—')}</span></div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:8px">Today</h4>
+        <div class="kv">
+          <div class="kvr"><span class="k">Check-in</span><span class="v">${p.in!=null?minToHHMM(p.in):(p.leave?'—':(p.field?'Field (waiver)':'Not yet'))}</span></div>
+          <div class="kvr"><span class="k">Geo-fence</span><span class="v">${inFence?'<span style="color:var(--good)">Inside ✓</span>':(p.leave?'n/a':'<span style="color:var(--warn)">Pending</span>')}</span></div>
+          <div class="kvr"><span class="k">Camera match</span><span class="v">${camOn?'<span style="color:var(--good)">Verified ✓</span>':(p.field?'Waived':'<span style="color:var(--faint)">—</span>')}</span></div>
+          <div class="kvr"><span class="k">Escalation</span><span class="v">${s.cls==='st-esc'?'<span style="color:var(--crit)">9:45 stinker sent</span>':s.cls==='st-rem'?'<span style="color:var(--info)">9:15 reminder</span>':'None'}</span></div>
+        </div>
+      </div>
+      ${s.cls==='st-esc'||s.cls==='st-rem'?`<div class="callout warn tiny"><span class="ci">✉</span><div>${s.cls==='st-esc'?'Escalation emailed to '+p.n.split(' ')[0]+' and their manager at 9:45. Mark as leave or follow up.':'Reminder emailed at 9:15. Escalates to the manager at 9:45 if still not in.'}</div></div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${p.in==null&&!p.leave&&!p.field?'<button class="btn sm">Mark as leave</button><button class="btn sm">Call</button>':'<button class="btn sm">View day</button>'}
+        <button class="btn sm">Message</button>
+      </div>
+    </div>`;
+  $('#dx').onclick=closeDrawer;
+  scrim.classList.add('show');drawer.classList.add('show');drawer.setAttribute('aria-hidden','false');
+}
+
+/* early logout modal */
+const lm=$('#logoutModal');
+let lmHasFile=false,lmReasonOk=false;
+function lmCheck(){$('#lmSubmit').disabled=!(lmHasFile&&lmReasonOk);}
+function closeModal(){lm.classList.remove('show');}
+$('#openLogout').onclick=()=>{lm.classList.add('show');};
+$('#lmCancel').onclick=closeModal;
+lm.onclick=e=>{if(e.target===lm)closeModal();};
+$('#lmKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#lmKind button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};
+$('#lmReason').oninput=e=>{lmReasonOk=e.target.value.trim().length>3;lmCheck();};
+$('#lmFile').onchange=e=>{const f=e.target.files[0];lmHasFile=!!f;const d=$('#lmDrop');d.classList.toggle('has',lmHasFile);$('#lmDropTxt').textContent=lmHasFile?('✓ '+f.name):'Tap to attach · required to submit';lmCheck();};
+$('#lmDrop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#lmFile').click();}};
+$('#lmSubmit').onclick=()=>{
+  const kind=$('#lmKind button[aria-pressed="true"]').textContent;
+  lm.querySelector('.mbody').innerHTML=`<div style="text-align:center;padding:24px 8px;display:flex;flex-direction:column;gap:10px;align-items:center">
+    <div style="width:52px;height:52px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-size:26px">✓</div>
+    <h3 style="font-size:16px">Sent to Saswati</h3>
+    <p class="muted tiny" style="max-width:34ch;margin:0">Your ${kind.toLowerCase()} with evidence is with your manager. You'll hear back today — the ledger only moves once it's approved.</p>
+    <button class="btn pri sm" id="lmDone">Done</button></div>`;
+  $('#lmDone').onclick=closeModal;
+};
+
+/* ================= 03 · ledger ================= */
+const LEDGER=[
+  {n:'Asha Rao',d:'Design',rows:[
+    ['1 Apr 26','Opening balance','PL','',12.0,12.0,'carry-forward FY25'],
+    ['30 Apr','Monthly accrual','PL','',1.5,13.5,'auto · policy'],
+    ['12 May','Casual leave','CL',1.0,'',4.5,'REQ-2211'],
+    ['31 May','Monthly accrual','PL','',1.5,15.0,'auto · policy'],
+    ['18 Jun','Privilege leave','PL',3.0,'',12.0,'REQ-2240'],
+    ['2 Sep','Comp-off earned','CO','',1.0,1.0,'Sat on-site'],
+    ['30 Nov','Monthly accrual','PL','',1.5,17.0,'auto · policy'],
+  ],bal:{PL:17.0,CL:4.5,RH:1,CO:1.0}},
+  {n:'Ravi Kumar',d:'Engineering',rows:[
+    ['1 Apr 26','Opening balance','PL','',7.0,7.0,'carry-forward FY25'],
+    ['30 Apr','Monthly accrual','PL','',1.5,8.5,'auto · policy'],
+    ['9 Jul','Sick (casual)','CL',0.5,'',3.0,'REQ-2301'],
+    ['21 Oct','Restricted holiday','RH',1.0,'',1.0,'Diwali pooja'],
+    ['30 Nov','Monthly accrual','PL','',1.5,8.5,'auto · policy'],
+  ],bal:{PL:8.5,CL:3.0,RH:1,CO:0}},
+  {n:'Meera Iyer',d:'Finance',rows:[
+    ['1 Apr 26','Opening balance','PL','',15.0,15.0,'carry-forward (capped 18)'],
+    ['30 Jun','Monthly accrual','PL','',1.5,16.5,'auto · policy'],
+    ['14 Aug','Privilege (sandwich)','PL',4.0,'',12.5,'REQ-2355 · incl. weekend'],
+    ['30 Nov','Monthly accrual','PL','',1.5,14.0,'auto · policy'],
+  ],bal:{PL:14.0,CL:5.5,RH:0,CO:0}},
+  {n:'Dev Shah',d:'Sales',rows:[
+    ['1 Apr 26','Opening balance','PL','',4.0,4.0,'joined Jan 26'],
+    ['31 May','Monthly accrual','PL','',1.5,5.5,'auto · policy'],
+    ['3 Oct','LWP (no balance)','LWP',2.0,'',5.5,'REQ-2390 · unpaid'],
+    ['1 Jan 27','Policy top-up','CL','',2.0,2.0,'POLICY-2027-CL'],
+  ],bal:{PL:7.0,CL:2.0,RH:2,CO:0}},
+];
+const KINDN={PL:'Privilege',CL:'Casual',RH:'Restricted',CO:'Comp-off',LWP:'Loss of pay'};
+let ledSel=0;
+function renderLedList(filter=''){
+  const list=$('#ledList');list.innerHTML='';
+  LEDGER.forEach((p,i)=>{
+    if(filter&&!p.n.toLowerCase().includes(filter.toLowerCase()))return;
+    const b=el('button','pitem');b.type='button';
+    b.setAttribute('aria-current',String(i===ledSel));
+    b.innerHTML=`<div class="avatar" style="background:${avColor(p.n)};width:28px;height:28px;font-size:11px">${initials(p.n)}</div>
+      <div style="min-width:0"><div class="nm">${p.n}</div><div class="dp">${p.d}</div></div>
+      <div class="bal tnum">${p.bal.PL.toFixed(1)} <span style="color:var(--faint);font-weight:400">PL</span></div>`;
+    b.onclick=()=>{ledSel=i;renderLedList($('#ledSearch').value);renderLedDetail();};
+    list.appendChild(b);
+  });
+}
+function renderLedDetail(){
+  const p=LEDGER[ledSel],d=$('#ledDetail');
+  const pills=Object.entries(p.bal).map(([k,v])=>`<span class="chip ${v>0?'g':''}">${KINDN[k]||k} <b class="tnum">&nbsp;${typeof v==='number'?v.toFixed(k==='RH'?0:1):v}</b></span>`).join('');
+  const body=p.rows.map(r=>{
+    const [date,evt,kind,dr,cr,run,src]=r;
+    return `<tr><td><div class="evt"><b>${evt}</b><span>${date} · ${src}</span></div></td>
+      <td><span class="chip tiny">${kind}</span></td>
+      <td class="${dr!==''?'dr':''}">${dr!==''?'−'+(+dr).toFixed(1):'·'}</td>
+      <td class="${cr!==''?'cr':''}">${cr!==''?'+'+(+cr).toFixed(1):'·'}</td>
+      <td class="run tnum">${(+run).toFixed(1)}</td></tr>`;
+  }).join('');
+  d.innerHTML=`
+    <div class="ledhd">
+      <div class="avatar" style="background:${avColor(p.n)};width:38px;height:38px;font-size:14px">${initials(p.n)}</div>
+      <div style="min-width:0"><h2 style="font-size:16px">${p.n}</h2><div class="tiny mono" style="color:var(--faint)">${p.d} · ledger as of 30 Nov 2026</div></div>
+      <div style="margin-left:auto" class="pillrow">${pills}</div>
+    </div>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Entry</th><th>Type</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead>
+      <tbody>${body}</tbody>
+      <tfoot><tr><td>Closing — privilege leave</td><td></td><td></td><td></td><td class="tnum">${p.bal.PL.toFixed(1)}</td></tr></tfoot>
+    </table></div>
+    <div style="padding:12px 16px"><div class="callout brand tiny"><span class="ci">▤</span><div>Every line traces to a request, an accrual rule, or a policy batch — the same double-entry discipline as the payroll ledger, so a balance can always be explained.</div></div></div>`;
+}
+$('#ledSearch').oninput=e=>renderLedList(e.target.value);
+
+/* ================= 04 · policy ================= */
+const AFFECTED=[
+  ['Asha Rao','5.0','7.0'],['Ravi Kumar','3.0','5.0'],['Meera Iyer','5.5','7.5'],
+  ['Dev Shah','0.0','2.0'],['Farhan Ali','4.5','6.5'],['Gauri Menon','2.5','4.5'],
+];
+function renderAff(){
+  const a=$('#affList');a.innerHTML='';
+  AFFECTED.forEach(([n,o,nw])=>{
+    const r=el('div','affrow');
+    r.innerHTML=`<div style="display:flex;align-items:center;gap:9px;min-width:0"><div class="avatar" style="background:${avColor(n)};width:26px;height:26px;font-size:10px">${initials(n)}</div><span style="font-weight:500">${n}</span></div>
+      <span class="mono tiny muted">${o} → ${nw}</span><span class="delta up">+${(nw-o).toFixed(1)}</span>`;
+    a.appendChild(r);
+  });
+  const more=el('div','affrow');more.innerHTML=`<span class="muted tiny">+ 39 more people</span><span></span><span class="delta up">+78.0</span>`;a.appendChild(more);
+}
+$('#commitPolicy').onclick=e=>{
+  const b=e.target;b.textContent='✓ Committed · 45 notified';b.classList.remove('pri');b.disabled=true;
+};
+
+/* ================= 05 · config ================= */
+const CFG=[
+  {id:'types',ic:'◷',t:'Leave types & accrual',s:'PL, CL, RH, comp-off…',cnt:'6'},
+  {id:'wfh',ic:'⌂',t:'Work-from-home rules',s:'Blackout days, caps',cnt:'3'},
+  {id:'sandwich',ic:'▦',t:'Sandwich & holidays',s:'Weekend bridging',cnt:'2'},
+  {id:'caps',ic:'◉',t:'Team availability caps',s:'Who can be out at once',cnt:'3'},
+  {id:'approvals',ic:'✓',t:'Approvals & evidence',s:'Chains, SLAs, proof',cnt:'4'},
+];
+let cfgSel='wfh';
+function cfgDetailHTML(id){
+  if(id==='wfh')return `
+    <div class="sechd"><h2>Work-from-home rules</h2></div>
+    <div class="rule"><div class="rt"><b>Blackout days</b><p>Days WFH can't be taken, to keep the office full when it matters. Click to toggle each.</p>
+      <div class="daypick" id="wfhDays" role="group" aria-label="Blackout weekdays">
+        ${['Mon','Tue','Wed','Thu','Fri'].map(d=>`<button aria-pressed="${d==='Mon'||d==='Fri'?'true':'false'}" data-d="${d}">${d}</button>`).join('')}
+      </div>
+      <div class="ex" style="margin-top:9px">Active: no WFH on <b>Monday</b> or <b>Friday</b></div></div></div>
+    <div class="rule"><div class="rt"><b>No WFH adjacent to a holiday</b><p>Blocks WFH on the working day before or after a company holiday, so long weekends don't quietly extend.</p>
+      <div class="ex">Dec 25 is a holiday → Dec 24 &amp; Dec 26 WFH blocked</div></div>
+      <label class="sw"><input type="checkbox" checked data-dirty><span class="tk"></span></label></div>
+    <div class="rule"><div class="rt"><b>Monthly WFH allowance</b><p>How many WFH days each person gets per month before it needs special approval.</p></div>
+      <div class="stepper" data-step="2"><button data-dir="-1">−</button><span class="val">2</span><button data-dir="1">+</button></div></div>
+    <div class="rule"><div class="rt"><b>Probation</b><p>Whether people on probation may request WFH at all.</p>
+      <div class="ex">Emergencies only, with reason</div></div>
+      <div class="seg"><button aria-pressed="false">No</button><button aria-pressed="true">Emergency</button><button aria-pressed="false">Yes</button></div></div>`;
+  if(id==='sandwich')return `
+    <div class="sechd"><h2>Sandwich &amp; holidays</h2></div>
+    <div class="rule"><div class="rt"><b>Count the weekend when PL sandwiches it</b><p>If privilege leave falls on the Friday and the following Monday, the Saturday &amp; Sunday in between are also debited as PL.</p>
+      <div class="ex">Fri + Mon PL → <b>4 days</b> debited (incl. Sat–Sun)</div></div>
+      <label class="sw"><input type="checkbox" checked data-dirty><span class="tk"></span></label></div>
+    <div class="rule"><div class="rt"><b>Also bridge a holiday between two leaves</b><p>Apply the same rule when a company holiday sits between two leave days.</p></div>
+      <label class="sw"><input type="checkbox" data-dirty><span class="tk"></span></label></div>
+    <div class="rule"><div class="rt"><b>Applies to</b><p>Which leave types the sandwich rule covers.</p></div>
+      <div class="seg"><button aria-pressed="true">PL only</button><button aria-pressed="false">PL + CL</button><button aria-pressed="false">All paid</button></div></div>
+    <div class="callout warn tiny" style="margin-top:4px"><span class="ci">!</span><div>Turning this on recalculates open requests that span a weekend and notifies anyone whose debit changes.</div></div>`;
+  if(id==='caps')return `
+    <div class="sechd"><h2>Team availability caps</h2></div>
+    <div class="rule"><div class="rt"><b>Max share of a team out at once</b><p>Block approvals that would push a team over this fraction on any given day.</p>
+      <div class="ex">More than <b>50%</b> of a team can't be on leave the same day</div></div>
+      <div class="stepper" data-step="50" data-suf="%"><button data-dir="-10">−</button><span class="val">50%</span><button data-dir="10">+</button></div></div>
+    <div class="rule"><div class="rt"><b>Manager and all direct reports</b><p>A manager and every one of their reports can't all be out on the same day — someone stays on.</p></div>
+      <label class="sw"><input type="checkbox" checked data-dirty><span class="tk"></span></label></div>
+    <div class="rule"><div class="rt"><b>Critical roles</b><p>Named single-point roles (on-call, payroll runner) that can never overlap on leave.</p>
+      <div class="ex">2 roles protected · On-call, Payroll</div></div>
+      <label class="sw"><input type="checkbox" checked data-dirty><span class="tk"></span></label></div>
+    <div class="rule"><div class="rt"><b>When a cap is hit</b><p>What happens to a request that would breach a cap.</p></div>
+      <div class="seg"><button aria-pressed="true">Waitlist</button><button aria-pressed="false">Block</button><button aria-pressed="false">Warn only</button></div></div>`;
+  if(id==='types')return `
+    <div class="sechd"><h2>Leave types &amp; accrual</h2></div>
+    ${[['Privilege leave (PL)','1.5 / month · carry-forward 18 cap','on'],['Casual leave (CL)','6 / year · lapses 31 Dec','on'],['Restricted holiday (RH)','2 / year · from location pool','on'],['Comp-off','Earned on-site · 30-day validity','on'],['Birthday leave','1 in birthday week','on'],['Loss of pay (LWP)','Unpaid · needs notice','on']].map(([t,s,st])=>`
+      <div class="rule"><div class="rt"><b>${t}</b><p>${s}</p></div><label class="sw"><input type="checkbox" ${st==='on'?'checked':''} data-dirty><span class="tk"></span></label></div>`).join('')}`;
+  if(id==='approvals')return `
+    <div class="sechd"><h2>Approvals &amp; evidence</h2></div>
+    <div class="rule"><div class="rt"><b>Approval chain</b><p>Who signs off, in order.</p>
+      <div class="ex">Manager → (if &gt; 4 days) COO → Finance posts</div></div></div>
+    <div class="rule"><div class="rt"><b>Evidence mandatory for</b><p>Request types that can't submit without a file attached.</p>
+      <div class="daypick"><button aria-pressed="true" style="width:auto;padding:0 10px">Sick</button><button aria-pressed="true" style="width:auto;padding:0 10px">Early-out</button><button aria-pressed="false" style="width:auto;padding:0 10px">Casual</button></div></div></div>
+    <div class="rule"><div class="rt"><b>Manager SLA</b><p>Auto-escalate to skip-level if not actioned in time.</p></div>
+      <div class="stepper" data-step="24" data-suf="h"><button data-dir="-12">−</button><span class="val">24h</span><button data-dir="12">+</button></div></div>
+    <div class="rule"><div class="rt"><b>Auto-convert to LWP</b><p>If balance is short and the person doesn't choose, the overflow becomes loss-of-pay.</p></div>
+      <label class="sw"><input type="checkbox" checked data-dirty><span class="tk"></span></label></div>`;
+  return '';
+}
+function renderCfgSecs(filter=''){
+  const box=$('#cfgSecs');box.innerHTML='';
+  CFG.forEach(c=>{
+    if(filter){const hay=(c.t+' '+c.s+' '+cfgDetailHTML(c.id)).toLowerCase();if(!hay.includes(filter.toLowerCase()))return;}
+    const b=el('button','cfg-sec');b.type='button';b.setAttribute('aria-current',String(c.id===cfgSel));
+    b.innerHTML=`<div class="ci">${c.ic}</div><div class="ct"><b>${c.t}</b><span>${c.s}</span></div><span class="cc">${c.cnt}</span>`;
+    b.onclick=()=>{cfgSel=c.id;renderCfgSecs($('#cfgSearch').value);renderCfgDetail();};
+    box.appendChild(b);
+  });
+}
+function markDirty(){$('#cfgSaved').hidden=true;$('#cfgDirty').hidden=false;}
+function renderCfgDetail(){
+  const d=$('#cfgDetail');d.innerHTML=cfgDetailHTML(cfgSel);
+  // wire interactions
+  $$('.daypick button',d).forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+    const ex=b.closest('.rt')?.querySelector('.ex');
+    if(ex&&b.closest('#wfhDays')){const on=$$('#wfhDays button[aria-pressed="true"]').map(x=>x.dataset.d);ex.innerHTML=on.length?`Active: no WFH on <b>${on.join('</b>, <b>')}</b>`:'No blackout days set';}
+    markDirty();});
+  $$('.seg button',d).forEach(b=>b.onclick=()=>{$$('.seg button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));markDirty();});
+  $$('.sw input',d).forEach(i=>i.onchange=markDirty);
+  $$('.stepper',d).forEach(st=>{
+    let v=+st.dataset.step,suf=st.dataset.suf||'';
+    $$('button',st).forEach(btn=>btn.onclick=()=>{v=Math.max(0,v+ +btn.dataset.dir);$('.val',st).textContent=v+suf;markDirty();});
+  });
+}
+$('#cfgSearch').oninput=e=>renderCfgSecs(e.target.value);
+$('#cfgSave').onclick=()=>{$('#cfgSaved').hidden=false;$('#cfgDirty').hidden=true;const s=$('#cfgSaved');s.textContent='✓ Saved just now';setTimeout(()=>s.textContent='✓ All changes saved',1800);};
+
+/* ---------- boot ---------- */
+renderWalk();renderLedList();renderLedDetail();renderAff();renderCfgSecs();renderCfgDetail();renderBoard();
+show(location.hash.slice(1)||'flow');
+</script>

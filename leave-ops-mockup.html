@@ -3,47 +3,47 @@
 <meta name="claude:search" content="A high-fidelity interactive mock-up of a next-generation HR leave and attendance system for the Tiny Oak / EFINE platform. Walk through the end-to-end leave request and regularization workflow, a geo-fenced camera check-in morning board with 9:15 reminder and 9:45 escalation emails and early-logout evidence capture, a payroll-style leave ledger, policy-change adjustments with notifications, a nuanced leave policy configuration screen with a sticky ribbon and drill-down right panel, and a camera and location consent / privacy screen with a consent register. Also called leave ops, attendance ops, leave workflow prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Roboto:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: app shell — sticky brand+nav ribbon on top, a master/detail content
    area below; drill-downs open in a right panel; config & ledger are two-pane. */
 :root{
-  --bg:#f6f3ec; --surface:#fffdf8; --sunk:#f1ece1; --raise:#faf7f0;
-  --ink:#1c1a17; --muted:#5f5a52; --faint:#938c7f; --border:#e6ddcf;
-  --brand:#6321a9; --brand-ink:#4a1980; --brand-soft:#efe7f7;
-  --good:#1e6b4a; --good-soft:#e2efe8;
-  --warn:#b45309; --warn-soft:#f8ecda; --warn-line:#e4c08a;
-  --crit:#b3261e; --crit-soft:#f8e4e1; --crit-line:#e6aca5;
-  --info:#2f6fb0; --info-soft:#e6eef7;
-  --cam:#6321a9; --cam-soft:#efe7f7;
-  --shadow:0 1px 2px rgba(40,24,60,.06),0 6px 20px rgba(40,24,60,.07);
-  --shadow-lg:0 10px 40px rgba(28,8,64,.18);
-  --r-sm:7px; --r-md:11px; --r-lg:16px; --r-pill:999px;
+  --bg:#f7f7f8; --surface:#ffffff; --sunk:#f1f1f1; --raise:#fafafa;
+  --ink:#1a1a1a; --muted:#555555; --faint:#888888; --border:#ececec;
+  --brand:#6321a9; --brand-ink:#4a1980; --brand-soft:#f3edf9;
+  --good:#15803d; --good-soft:#eaf3ed;
+  --warn:#b45309; --warn-soft:#f8f1e8; --warn-line:#e5c59b;
+  --crit:#b91c1c; --crit-soft:#f8ebeb; --crit-line:#e6b3b3;
+  --info:#1e3a8a; --info-soft:#eaeef7;
+  --cam:#6321a9; --cam-soft:#f3edf9;
+  --shadow:0 1px 2px rgba(26,8,54,.05);
+  --shadow-lg:0 12px 40px rgba(26,8,54,.16);
+  --r-sm:4px; --r-md:8px; --r-lg:10px; --r-pill:999px;
   --sans:'Roboto',system-ui,-apple-system,sans-serif;
   --disp:'Barlow Condensed','Roboto Condensed',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15121d; --surface:#1e1929; --sunk:#141020; --raise:#231d31;
-  --ink:#ece8f2; --muted:#a79db8; --faint:#776e88; --border:#2f2740;
-  --brand:#b49ae6; --brand-ink:#c9b4ef; --brand-soft:#271e3a;
-  --good:#5bb084; --good-soft:#16271f;
+  --bg:#141019; --surface:#1b1626; --sunk:#110c1a; --raise:#211b2e;
+  --ink:#ecebf0; --muted:#a49ab4; --faint:#7a7188; --border:#2c2540;
+  --brand:#b39ae6; --brand-ink:#c7b2ef; --brand-soft:#241c34;
+  --good:#4fae7d; --good-soft:#15271e;
   --warn:#e0b44a; --warn-soft:#2b2414; --warn-line:#5a4a22;
-  --crit:#e8776b; --crit-soft:#2c1715; --crit-line:#5a2a24;
-  --info:#6ba6de; --info-soft:#141f2e; --cam:#b49ae6; --cam-soft:#271e3a;
+  --crit:#e67a6e; --crit-soft:#2c1715; --crit-line:#5a2a24;
+  --info:#7d9fe0; --info-soft:#161c2e; --cam:#b39ae6; --cam-soft:#241c34;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);
   --shadow-lg:0 10px 40px rgba(0,0,0,.6);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#15121d; --surface:#1e1929; --sunk:#141020; --raise:#231d31;
-  --ink:#ece8f2; --muted:#a79db8; --faint:#776e88; --border:#2f2740;
-  --brand:#b49ae6; --brand-ink:#c9b4ef; --brand-soft:#271e3a;
-  --good:#5bb084; --good-soft:#16271f;
+  --bg:#141019; --surface:#1b1626; --sunk:#110c1a; --raise:#211b2e;
+  --ink:#ecebf0; --muted:#a49ab4; --faint:#7a7188; --border:#2c2540;
+  --brand:#b39ae6; --brand-ink:#c7b2ef; --brand-soft:#241c34;
+  --good:#4fae7d; --good-soft:#15271e;
   --warn:#e0b44a; --warn-soft:#2b2414; --warn-line:#5a4a22;
-  --crit:#e8776b; --crit-soft:#2c1715; --crit-line:#5a2a24;
-  --info:#6ba6de; --info-soft:#141f2e; --cam:#b49ae6; --cam-soft:#271e3a;
+  --crit:#e67a6e; --crit-soft:#2c1715; --crit-line:#5a2a24;
+  --info:#7d9fe0; --info-soft:#161c2e; --cam:#b39ae6; --cam-soft:#241c34;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);
   --shadow-lg:0 10px 40px rgba(0,0,0,.6);
   color-scheme:dark;
@@ -470,6 +470,7 @@ a{color:var(--brand)}
           <div class="kvr"><span class="k">9:45 AM</span><span class="v">Stinker — person + manager</span></div>
           <div class="kvr"><span class="k">Early out</span><span class="v">Approval/intimation + evidence</span></div>
           <div class="kvr"><span class="k">Field / client visit</span><span class="v">Pre-approved fence waiver</span></div>
+          <div class="kvr"><span class="k">Declined camera</span><span class="v">Manual check-in · nudges still apply</span></div>
         </div>
       </div>
     </div>
@@ -719,24 +720,27 @@ function renderWalk(){
 }
 
 /* ================= 02 · morning board ================= */
+// c = camera-consent state, carried through from the consent register:
+// 'camera' (active), 'manual' (declined/withdrawn → manual check-in), 'waiver' (field).
 const TEAM=[
-  {n:'Arjun Mehta',d:'Design',in:532},      // 8:52 on time
-  {n:'Bhavna Rao',d:'Design',in:544},       // 9:04 slightly late
-  {n:'Chandni Shah',d:'Engineering',in:null,wait:true},
-  {n:'Deepak Nair',d:'Engineering',in:null,wait:true},
+  {n:'Arjun Mehta',d:'Design',in:532,c:'camera'},      // 8:52 on time
+  {n:'Bhavna Rao',d:'Design',in:544,c:'camera'},       // 9:04 slightly late
+  {n:'Chandni Shah',d:'Engineering',in:null,wait:true,c:'camera'},
+  {n:'Deepak Nair',d:'Engineering',in:549,c:'manual'}, // declined camera → checks in manually 9:09
   {n:'Esha Gupta',d:'Sales',leave:'On PL today'},
-  {n:'Farhan Ali',d:'Engineering',in:538},  // 8:58
-  {n:'Gauri Menon',d:'Finance',in:null,wait:true},
-  {n:'Hari Prasad',d:'Sales',field:true},   // client visit, waiver
+  {n:'Farhan Ali',d:'Engineering',in:538,c:'camera'},  // 8:58
+  {n:'Gauri Menon',d:'Finance',in:null,wait:true,c:'manual'}, // withdrew 3 Nov → manual, not in yet
+  {n:'Hari Prasad',d:'Sales',field:true,c:'waiver'},   // client visit, fence + camera waived
 ];
 function minToHHMM(m){const h=Math.floor(m/60),mm=m%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
 let NOW=540;
 function stateFor(p){
   if(p.leave)return{tag:'On leave',cls:'st-leave',sub:p.leave,dot:'i'};
-  if(p.field)return{tag:'Field · waiver',cls:'st-leave',sub:'Client visit — fence waived',dot:'i'};
+  if(p.field)return{tag:'Field · waiver',cls:'st-leave',sub:'Client visit — fence &amp; camera waived',dot:'i'};
   if(p.in!=null){
     const late=p.in>540;
-    return{tag:late?'In · late':'In · on time',cls:late?'st-late':'st-in',sub:`Checked in ${minToHHMM(p.in)} · geo ✓ cam ✓`,dot:late?'w':'g'};
+    const v=p.c==='manual'?'manual check-in · no camera':'geo ✓ cam ✓';
+    return{tag:late?'In · late':'In · on time',cls:late?'st-late':'st-in',sub:`Checked in ${minToHHMM(p.in)} · ${v}`,dot:late?'w':'g'};
   }
   // not yet in
   if(NOW>=585)return{tag:'Escalated 9:45',cls:'st-esc',sub:'Stinker sent · manager cc\'d',dot:'c'};
@@ -772,8 +776,16 @@ function closeDrawer(){scrim.classList.remove('show');drawer.classList.remove('s
 scrim.onclick=closeDrawer;
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
 function openPerson(p,s){
-  const inFence=p.in!=null||p.field;
-  const camOn=p.in!=null;
+  const camera=p.c==='camera';
+  const camOn=p.in!=null&&camera;
+  const inFence=camOn||p.field;
+  const creg=(typeof CONSENT!=='undefined')?CONSENT.find(r=>r[0]===p.n):null;
+  const cstat=creg?creg[1]:(p.field?'waiver':'');
+  const cmeth=creg?creg[2]:(p.field?'Field waiver':(p.leave?'—':''));
+  const ccls={active:'g',manual:'i',withdrawn:'w',waiver:'cam'}[cstat]||'';
+  const feed=camOn?'LIVE':(p.c==='manual'?'CAMERA OFF':(p.field?'WAIVED':'NO FEED'));
+  const faceSvg=`<svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"><circle cx="32" cy="24" r="12"/><path d="M12 58c0-12 9-18 20-18s20 6 20 18" stroke-linecap="round"/></svg>`;
+  const offSvg=`<svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"><path d="M14 20h8l3-4h14l3 4h8v28H14z"/><circle cx="32" cy="34" r="8"/><path d="M10 10 54 54"/></svg>`;
   drawer.innerHTML=`
     <div class="dhd">
       <div class="avatar" style="background:${avColor(p.n)};width:40px;height:40px;font-size:15px">${initials(p.n)}</div>
@@ -782,20 +794,22 @@ function openPerson(p,s){
     </div>
     <div class="dbody">
       <div><span class="statetag ${s.cls}">${s.tag}</span></div>
-      <div class="view">
-        <div class="rec"><span class="d"></span>${camOn?'LIVE':'NO FEED'}</div>
-        <svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3"><circle cx="32" cy="24" r="12"/><path d="M12 58c0-12 9-18 20-18s20 6 20 18" stroke-linecap="round"/></svg>
-        <div class="geo"><span>📍 ${inFence?'Office — 38 m':'Outside fence'}</span><span>${camOn?'Face match 99%':(p.field?'waiver':'—')}</span></div>
+      <div class="view"${camOn?'':' style="background:linear-gradient(160deg,#2a2440,#171222)"'}>
+        <div class="rec"><span class="d"${camOn?'':' style="animation:none;background:#9a92a8"'}></span>${feed}</div>
+        ${camOn?faceSvg:offSvg}
+        <div class="geo"><span>📍 ${inFence?'Office — 38 m':(p.c==='manual'?'Location off — manual':'Outside fence')}</span><span>${camOn?'Face match 99%':(p.field?'waiver':(p.c==='manual'?'no camera':'—'))}</span></div>
       </div>
       <div>
         <h4 style="margin-bottom:8px">Today</h4>
         <div class="kv">
-          <div class="kvr"><span class="k">Check-in</span><span class="v">${p.in!=null?minToHHMM(p.in):(p.leave?'—':(p.field?'Field (waiver)':'Not yet'))}</span></div>
-          <div class="kvr"><span class="k">Geo-fence</span><span class="v">${inFence?'<span style="color:var(--good)">Inside ✓</span>':(p.leave?'n/a':'<span style="color:var(--warn)">Pending</span>')}</span></div>
-          <div class="kvr"><span class="k">Camera match</span><span class="v">${camOn?'<span style="color:var(--good)">Verified ✓</span>':(p.field?'Waived':'<span style="color:var(--faint)">—</span>')}</span></div>
+          <div class="kvr"><span class="k">Check-in</span><span class="v">${p.in!=null?minToHHMM(p.in)+(p.c==='manual'?' · manual':''):(p.leave?'—':(p.field?'Field (waiver)':'Not yet'))}</span></div>
+          <div class="kvr"><span class="k">Camera consent</span><span class="v">${cmeth?(ccls?`<span class="chip ${ccls}">${cmeth}</span>`:cmeth):'<span class="muted">—</span>'}</span></div>
+          <div class="kvr"><span class="k">Geo-fence</span><span class="v">${inFence?'<span style="color:var(--good)">Inside ✓</span>':(p.leave?'n/a':(p.c==='manual'?'<span class="muted">Off — manual</span>':'<span style="color:var(--warn)">Pending</span>'))}</span></div>
+          <div class="kvr"><span class="k">Camera match</span><span class="v">${camOn?'<span style="color:var(--good)">Verified ✓</span>':(p.field?'Waived':(p.c==='manual'?'<span class="muted">Off — declined</span>':'<span style="color:var(--faint)">—</span>'))}</span></div>
           <div class="kvr"><span class="k">Escalation</span><span class="v">${s.cls==='st-esc'?'<span style="color:var(--crit)">9:45 stinker sent</span>':s.cls==='st-rem'?'<span style="color:var(--info)">9:15 reminder</span>':'None'}</span></div>
         </div>
       </div>
+      ${p.c==='manual'?`<div class="callout brand tiny"><span class="ci">○</span><div>${p.n.split(' ')[0]} checks in manually — camera consent ${cstat==='withdrawn'?'withdrawn':'declined'}. Attendance counts the same, and the 9:15 / 9:45 nudges still apply. <a href="#privacy">Manage in Privacy &amp; consent →</a></div></div>`:''}
       ${s.cls==='st-esc'||s.cls==='st-rem'?`<div class="callout warn tiny"><span class="ci">✉</span><div>${s.cls==='st-esc'?'Escalation emailed to '+p.n.split(' ')[0]+' and their manager at 9:45. Mark as leave or follow up.':'Reminder emailed at 9:15. Escalates to the manager at 9:45 if still not in.'}</div></div>`:''}
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${p.in==null&&!p.leave&&!p.field?'<button class="btn sm">Mark as leave</button><button class="btn sm">Call</button>':'<button class="btn sm">View day</button>'}

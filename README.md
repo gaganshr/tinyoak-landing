@@ -8,8 +8,8 @@ Static site for **thetinyoak.com**, deployable on Cloudflare Pages (no build ste
 - `assets/` — landing assets: horizontal logo, the `tree-year-*.svg` growth
   illustrations, and `fonts.css` (Barlow Condensed / Roboto / IBM Plex Mono).
 - `brand/index.html` — the Tiny Oak **brand guidelines** page, served at `/brand`
-  (linked from the landing footer). Story, logo, colour, the LIGHT framework,
-  typography and voice.
+  (linked from the landing footer). Story, logo, colour, type, interface, the
+  LIGHT framework and voice.
 - `logos/` — `tinyoak-horizontal.svg`, `tinyoak-mark.svg` (used by the brand page).
 - `favicon.svg`
 
@@ -25,6 +25,8 @@ at the project (`thetinyoak.com CNAME -> tinyoak-landing.pages.dev`).
 
 ## Brand system
 
-Brand `#6321A9` on white, ink `#1A1A1A`, deep violet `#1C0840`; Barlow Condensed
-(display) / Roboto (body) / IBM Plex Mono (data) — matching the app tokens
-(`src/v2/theme/tokens.css` in the cadence repo).
+Green `#1E463A` on white and cream `#FAF8F3`, ink `#191C1B`, deep green `#15332A`,
+amber `#D98A2B` as a small website highlight; Newsreader (titles), Lexend
+(everything else), IBM Plex Mono (IDs and codes). These match the app tokens
+(`src/v2/theme/tokens.css` in the cadence repo). `/brand` shows them in full:
+update it whenever they change.

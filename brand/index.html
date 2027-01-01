@@ -1,336 +1,187 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiny Oak · Brand</title>
-<meta name="description" content="Tiny Oak brand guidelines: story, logo, colour, the LIGHT framework, typography and voice.">
-<meta name="theme-color" content="#6321A9">
+<title>Tiny Oak: Brand</title>
+<meta name="description" content="Tiny Oak brand guidelines: story, logo, colour, type, interface, the LIGHT framework and voice.">
+<meta name="theme-color" content="#1e463a">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="alternate icon" href="/favicon.svg">
-<link rel="mask-icon" href="/favicon.svg" color="#6321A9">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lexend:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <style>
-  :root {
-    --brand:#6321A9; --brand-soft:#6321a914; --brand-strong:#4A1980; --deep:#1c0840;
-    --ink:#1a1a1a; --muted:#555555; --faint:#888888; --line:#ececec; --line-soft:#f1f1f1;
-    --lead:#1E3A8A; --innovate:#A21CAF; --grow:#15803D; --hone:#B45309; --transform:#0F766E;
-    --font-display:'Barlow Condensed','Helvetica Neue',sans-serif;
-    --font-body:'Roboto',-apple-system,BlinkMacSystemFont,sans-serif;
-    --font-mono:'IBM Plex Mono','Menlo',monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--font-body); font-weight: 400; color: var(--ink); line-height: 1.6; background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  img { max-width: 100%; }
-  h1, h2, h3, h4 { font-family: var(--font-display); }
-  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
-  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
-  .mark-white { filter: brightness(0) invert(1); }
-
-  /* ---------- Header (matches landing header.site) ---------- */
-  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(8px); -webkit-backdrop-filter: saturate(180%) blur(8px); border-bottom: 1px solid var(--line); }
-  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .logo { display: flex; align-items: center; height: 36px; text-decoration: none; color: inherit; }
-  .logo-mark { height: 36px; width: auto; display: block; }
-  .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; color: var(--muted); }
-  .nav-links a { text-decoration: none; color: var(--muted); transition: color .15s ease; line-height: 1; }
-  .nav-links a:hover { color: var(--brand); }
-  .nav-cta { background: var(--brand); color: #fff !important; padding: 9px 16px; border-radius: 4px; font-weight: 500; line-height: 1; transition: background .15s ease; }
-  .nav-cta:hover { background: var(--brand-strong); }
-  @media (max-width: 720px){ .nav-links .hide-sm { display: none; } .nav-links { gap: 18px; } }
-
-  /* ---------- Sections ---------- */
-  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
-  section.tight { padding: 60px 0; }
-  section.sunk { background: #fafafa; }
-  .sec-head { margin-bottom: 34px; }
-  .sec-head h2 { font-weight: 500; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -.005em; margin: 10px 0 0; }
-  .sec-head p { font-size: 16px; color: var(--muted); margin: 12px 0 0; }
-  .lede { font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 4vw, 42px); line-height: 1.14; color: var(--ink); margin: 0; }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; overflow: hidden; background: var(--brand); color: #fff; border-bottom: 1px solid var(--line); }
-  .hero::after { content:""; position:absolute; inset:0; background: radial-gradient(120% 120% at 85% 12%, #7b34c4 0%, #6321A9 42%, #1c0840 100%); z-index:0; }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 100px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
-  @media (max-width: 860px){ .hero .wrap { grid-template-columns: 1fr; padding-top: 64px; padding-bottom: 64px; } }
-  .hero .eyebrow { color: #d9c6f2; }
-  .hero h1 { font-weight: 600; font-size: clamp(46px, 8vw, 92px); line-height: .96; letter-spacing: .005em; margin: 16px 0 0; }
-  .hero p { font-size: clamp(16px, 2vw, 20px); color: #e9dcf7; margin: 20px 0 0; }
-  .hero-mark { display: grid; place-items: center; }
-  .hero-mark img { width: min(240px, 62vw); filter: brightness(0) invert(1) drop-shadow(0 12px 40px rgba(0,0,0,.32)); }
-  .hero-tag { margin-top: 30px; display: inline-flex; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: #d9c6f2; }
-  .hero-tag span { width: 26px; height: 1px; background: #b98fe4; }
-
-  /* ---------- Story ---------- */
-  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch; }
-  @media (max-width: 760px){ .story { grid-template-columns: 1fr; gap: 24px; } .story > div { justify-content: flex-start !important; } }
-  .story > div { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .story p { margin: 0; color: var(--muted); }
-  .story p strong { color: var(--ink); font-weight: 500; }
-  .pullnum { font-family: var(--font-display); font-weight: 300; font-size: 20px; color: var(--brand); }
-
-  /* ---------- Logo ---------- */
-  .logo-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
-  @media (max-width: 760px){ .logo-grid { grid-template-columns: 1fr; } }
-  .logo-card { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 40px 34px; display: grid; place-items: center; min-height: 200px; position: relative; }
-  .logo-card.ink { background: var(--brand); border-color: var(--brand); }
-  .logo-card img.horiz { height: 84px; width: auto; max-width: 88%; }
-  .logo-card img.mk { height: 84px; width: auto; }
-  .logo-card .cap { position: absolute; left: 16px; bottom: 12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-  .logo-card.ink .cap { color: #d9c6f2; }
-  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-  @media (max-width: 620px){ .rules { grid-template-columns: 1fr; } }
-  .rule { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--muted); background: #fff; }
-  .rule b { display:block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
-  .rule.do b { color: var(--grow); } .rule.dont b { color: var(--hone); }
-
-  /* ---------- Colour ---------- */
-  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 820px){ .swatches { grid-template-columns: repeat(2,1fr); } }
-  .sw { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
-  .sw .chipc { height: 96px; }
-  .sw .meta { padding: 12px 13px; }
-  .sw .nm { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
-  .sw .hx { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
-  .sw .role { font-size: 12px; color: var(--faint); margin-top: 6px; line-height: 1.4; }
-  .subhead { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 34px 0 14px; }
-  .neutrals { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
-  @media (max-width: 820px){ .neutrals { grid-template-columns: repeat(3,1fr); } }
-  .nsw { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .nsw .b { height: 56px; } .nsw .m { padding: 8px 9px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); } .nsw .m b { display:block; color: var(--ink); font-weight: 500; font-family: var(--font-body); font-size: 12px; margin-bottom: 1px; }
-
-  /* ---------- LIGHT ---------- */
-  .light { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
-  @media (max-width: 820px){ .light { grid-template-columns: repeat(2,1fr); } }
-  .pillar { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
-  .pillar .top { height: 6px; } .pillar .body { padding: 18px 16px 20px; }
-  .pillar .lg { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; }
-  .pillar .nm { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin-top: 8px; }
-  .pillar .sv { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); margin-top: 3px; }
-  .pillar .ds { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
-
-  /* ---------- Type ---------- */
-  .type-row { border-top: 1px solid var(--line); padding: 26px 0; display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: baseline; }
-  .type-meta .role { white-space: nowrap; }
-  @media (max-width: 720px){ .type-row { grid-template-columns: 1fr; gap: 10px; } }
-  .type-meta .fn { font-family: var(--font-display); font-weight: 500; font-size: 22px; }
-  .type-meta .role { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-top: 4px; }
-  .spec-display { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 6vw, 60px); line-height: 1; letter-spacing: .01em; }
-  .spec-body { font-family: var(--font-body); font-size: 18px; color: var(--muted); }
-  .spec-mono { font-family: var(--font-mono); font-size: 15px; color: var(--ink); letter-spacing: .02em; }
-  .glyphs { font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--faint); margin-top: 8px; letter-spacing: .06em; }
-
-  /* ---------- Voice ---------- */
-  .voice { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-  @media (max-width: 760px){ .voice { grid-template-columns: 1fr; } }
-  .vcard { border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: #fff; }
-  .vcard h3 { font-family: var(--font-display); font-weight: 500; font-size: 21px; margin: 0 0 8px; }
-  .vcard p { margin: 0; color: var(--muted); font-size: 14px; }
-  .vs { margin-top: 16px; display: grid; gap: 8px; }
-  .vs div { font-size: 13px; padding: 9px 12px; border-radius: 7px; }
-  .vs .y { background: #15803d12; color: var(--grow); } .vs .n { background: #b4530912; color: var(--hone); }
-  .vs b { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; opacity: .8; }
-
-  /* ---------- Footer (matches landing footer.site) ---------- */
-  footer.site { padding: 36px 0; border-top: 1px solid var(--line); }
-  footer.site .wrap { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--faint); flex-wrap: wrap; gap: 16px; }
-  footer.site .brand { display: flex; align-items: center; gap: 10px; }
-  footer.site .links { display: flex; gap: 24px; }
-  footer.site .links a { color: var(--faint); text-decoration: none; }
-  footer.site .links a:hover { color: var(--brand); }
-
-  [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-  [data-reveal].in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} [data-reveal]{opacity:1;transform:none;transition:none;} }
+/* The same values as the landing page (index.html) and the app
+   (src/v2/theme/tokens.css in the cadence repo). Change them together. */
+:root{--green:#1e463a;--green-hover:#16352b;--deep:#15332a;--cream:#faf8f3;--stone:#f3efe6;--line:#e8e3d7;--line-strong:#dad4c5;--ink:#191c1b;--muted:#5a615d;--good:#15803d;--risk:#b45309;--bad:#b91c1c;--serif:'Newsreader',Georgia,serif;--sans:'Lexend','Helvetica Neue',sans-serif;--mono:'IBM Plex Mono',Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:450 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.008em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,4.4vw,3.5rem)}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:28px}
+h3{font:600 18px/1.3 var(--sans);margin:40px 0 14px}
+p{margin:0 0 16px} a{color:inherit;text-decoration:none} ul{list-style:none;margin:0;padding:0}
+code{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.container{width:min(1200px,calc(100% - 48px));margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:6px;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
+.primary{background:var(--green);color:#fff} .primary:hover{background:var(--green-hover)}
+.secondary{border:1px solid var(--line-strong);color:var(--green);background:#fff}
+:focus-visible{outline:3px solid #d98a2b;outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;min-height:78px}
+.nav .logo img{height:38px;width:auto;display:block}
+.links{display:flex;gap:26px;margin:0 auto;font-size:14px;font-weight:600} .links a:hover{color:var(--green)}
+.hero{background:radial-gradient(circle at 88% 20%,#e6efe9 0,transparent 38%),linear-gradient(150deg,#fff 55%,#faf8f3);padding:88px 0}
+.hero .container{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.hero p{font-size:17px;color:var(--muted);margin:20px 0 30px;max-width:600px}
+.hero .mark{width:min(280px,60vw);justify-self:center;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:84px 0} .cream{background:var(--cream)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center} .two p{color:var(--muted)}
+.trees{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end} .trees figure{margin:0;text-align:center} .trees img{width:100%;display:block} .trees figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.logos li>div{height:190px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff}
+.logos img{height:96px;width:auto;max-width:100%;object-fit:contain} .logos span{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.logos .onc{background:var(--cream)} .logos .ong{background:var(--green);border-color:var(--green)} .white{filter:brightness(0) invert(1)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:0 48px} .rules li{border-top:1px solid var(--line);padding:13px 0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:16px}
+.sw{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)} .sw b{font-weight:600;font-size:15px;color:var(--ink)} .chip{height:84px;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .faces li{padding:26px;color:var(--muted);font-size:14px} .faces b{display:block;color:var(--ink);font-size:32px;line-height:1.2;margin-bottom:12px}
+.tablewrap{overflow:hidden} table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:middle;font-weight:450} thead th{background:var(--stone);border-top:0;font-size:13px;font-weight:600;color:var(--muted)} tbody th{font-weight:600} .num{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:16px} .ui>div{padding:24px} .ui h3{margin:0 0 16px} .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ab{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line-strong);font-size:13px;font-weight:500;color:var(--green);background:#fff} .ab.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:600} .ab.sel{color:var(--ink);gap:8px}
+.st{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px} .st.g{color:var(--good);background:#15803d14} .st.r{color:var(--risk);background:#b4530914} .st.b{color:var(--bad);background:#b91c1c14} .st.n{color:var(--muted);border:1px solid var(--line-strong)}
+.ladder li{display:grid;grid-template-columns:44px 130px 1fr;gap:18px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)} .ladder li:first-child{border-top:0} .ladder span{color:var(--muted)} .ladder b{font-weight:600} .ladder .rung{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:18px}
+footer{background:var(--deep);color:#cfe0d9;padding:48px 0;font-size:14px} footer .container{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap} footer img{height:34px;width:auto;display:block;opacity:.92} footer nav{display:flex;gap:24px;flex-wrap:wrap} footer a:hover{text-decoration:underline}
+@media(max-width:900px){
+.nav{flex-wrap:wrap;gap:0;padding-top:12px} .nav .btn{margin-left:auto} .links{order:3;width:100%;margin:8px 0 0;gap:22px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none} .links::-webkit-scrollbar{display:none}
+html{scroll-padding-top:130px}
+.hero{padding:56px 0} .hero .container,.two{grid-template-columns:1fr;gap:36px} .hero .mark{width:180px;justify-self:start}
+.logos{grid-template-columns:1fr 1fr} .faces,.ui,.rules{grid-template-columns:1fr} section{padding:60px 0}
+}
+@media(max-width:600px){
+.container{width:calc(100% - 32px)} .logos>li>div{height:140px} .logos img{height:64px} .swatches{grid-template-columns:1fr 1fr}
+.ladder li{grid-template-columns:44px 1fr;gap:2px 14px} .ladder .rung{grid-row:span 2}
+.voice thead{display:none} .voice tr,.voice th,.voice td{display:block;border:0;padding:2px 16px} .voice tr{border-top:1px solid var(--line);padding:14px 0} .voice tr:first-child{border-top:0} .voice td::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header><div class="container nav">
+<a class="logo" href="/" aria-label="Tiny Oak home"><img src="/assets/tinyoak-logo-horizontal.svg" alt="Tiny Oak"></a>
+<nav class="links" aria-label="Brand sections"><a href="#story">Story</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#interface">Interface</a><a href="#light">LIGHT</a><a href="#voice">Voice</a></nav>
+<a class="btn primary" href="https://grow.thetinyoak.com/">Sign in</a>
+</div></header>
+<main>
+<div class="hero"><div class="container"><div>
+<h1>From tiny oaks<br>to mighty oaks.</h1>
+<p>Tiny Oak is where strategy becomes performance. It connects company goals, daily work, people and financial visibility in one place.</p>
+<div class="actions"><a class="btn primary" href="https://grow.thetinyoak.com/logos/brand/tiny-oak-logos.zip">Download the logos</a></div>
+</div><img class="mark" src="/logos/tinyoak-mark.svg" alt=""></div></div>
 
-<header class="site">
-  <div class="wrap">
-    <a href="/" class="logo" aria-label="Tiny Oak"><img src="/assets/tinyoak-logo-horizontal.svg" alt="Tiny Oak" class="logo-mark"></a>
-    <nav class="nav-links">
-      <a href="#story" class="hide-sm">Story</a>
-      <a href="#logo" class="hide-sm">Logo</a>
-      <a href="#color" class="hide-sm">Colour</a>
-      <a href="#light" class="hide-sm">LIGHT</a>
-      <a href="#type" class="hide-sm">Type</a>
-      <a href="#voice" class="hide-sm">Voice</a>
-      <a href="https://grow.thetinyoak.com/" class="nav-cta">Sign in</a>
-    </nav>
-  </div>
-</header>
+<section id="story"><div class="container two"><div>
+<h2>Why an oak</h2>
+<p>An oak grows slowly, and it lasts. Every mighty oak began as an acorn that held its ground.</p>
+<p>Companies grow in the same way. Goals are set, work is recorded and feedback is given, week after week. Small actions, repeated, become lasting growth.</p>
+</div><div class="trees">
+<figure><img src="/assets/tree-year-one.svg" alt="A seedling"><figcaption>Year one</figcaption></figure>
+<figure><img src="/assets/tree-year-three.svg" alt="A young oak"><figcaption>Year three</figcaption></figure>
+<figure><img src="/assets/tree-year-seven.svg" alt="A full-grown oak"><figcaption>Year seven</figcaption></figure>
+</div></div></section>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">The Tiny Oak Brand</div>
-      <h1>From tiny oaks<br>to mighty oaks.</h1>
-      <p>Tiny Oak turns performance reviews into leadership development. A continuous cadence of goals, growth and honest conversation for teams becoming leaders.</p>
-      <div class="hero-tag"><span></span>Where reviews become leadership</div>
-    </div>
-    <div class="hero-mark"><img src="/logos/tinyoak-mark.svg" alt=""></div>
-  </div>
-</header>
+<section id="logo" class="cream"><div class="container">
+<h2>Logo</h2>
+<ul class="logos">
+<li><div><img src="/logos/tinyoak-horizontal.svg" alt="The full logo in green"></div><span>Full logo on white</span></li>
+<li><div class="ong"><img class="white" src="/logos/tinyoak-horizontal.svg" alt="The full logo in white"></div><span>Full logo on green</span></li>
+<li><div class="onc"><img src="/logos/tinyoak-mark.svg" alt="The tree in green"></div><span>Tree on cream</span></li>
+<li><div class="ong"><img class="white" src="/logos/tinyoak-mark.svg" alt="The tree in white"></div><span>Tree on green</span></li>
+</ul>
+<h3>Rules</h3>
+<ul class="rules">
+<li>Use the full logo first. Use the tree alone in small spaces, such as app icons and profile pictures.</li>
+<li>Use Tiny Oak green on white or cream, and white on green or deep green.</li>
+<li>Keep clear space around the logo.</li>
+<li>Do not stretch, recolour, outline or add shadows to the logo.</li>
+</ul>
+</div></section>
 
-<section class="tight">
-  <div class="wrap"><p class="lede" data-reveal>A brand about growth that is patient, deliberate, and built to last.</p></div>
-</section>
+<section id="colour"><div class="container">
+<h2>Colour</h2>
+<h3>Brand</h3><ul class="swatches"><li class="sw"><span class="chip" style="background:#1e463a"></span><b>Tiny Oak green</b><code>#1E463A</code><span>The logo, links, main buttons and the selected item</span></li><li class="sw"><span class="chip" style="background:#16352b"></span><b>Green, hover</b><code>#16352B</code><span>A green button under the pointer</span></li><li class="sw"><span class="chip" style="background:#15332a"></span><b>Deep green</b><code>#15332A</code><span>Dark bands and the footer on the website</span></li><li class="sw"><span class="chip" style="background:#d98a2b"></span><b>Amber</b><code>#D98A2B</code><span>A small highlight on the website. Never a status</span></li></ul>
+<h3>Neutrals</h3><ul class="swatches"><li class="sw"><span class="chip" style="background:#ffffff"></span><b>White</b><code>#FFFFFF</code><span>Cards, panels and the website background</span></li><li class="sw"><span class="chip" style="background:#faf8f3"></span><b>Cream</b><code>#FAF8F3</code><span>The app background and soft website bands</span></li><li class="sw"><span class="chip" style="background:#f3efe6"></span><b>Stone</b><code>#F3EFE6</code><span>Table headings and recessed areas</span></li><li class="sw"><span class="chip" style="background:#e8e3d7"></span><b>Line</b><code>#E8E3D7</code><span>Borders</span></li><li class="sw"><span class="chip" style="background:#5a615d"></span><b>Muted ink</b><code>#5A615D</code><span>Secondary text</span></li><li class="sw"><span class="chip" style="background:#191c1b"></span><b>Ink</b><code>#191C1B</code><span>Main text. Never pure black</span></li></ul>
+<h3>Status</h3><ul class="swatches"><li class="sw"><span class="chip" style="background:#15803d"></span><b>Good</b><code>#15803D</code><span>On track, approved, healthy</span></li><li class="sw"><span class="chip" style="background:#b45309"></span><b>At risk</b><code>#B45309</code><span>Needs attention soon</span></li><li class="sw"><span class="chip" style="background:#b91c1c"></span><b>Failed or overdue</b><code>#B91C1C</code><span>Needs action now</span></li></ul>
+<h3>Rules</h3>
+<ul class="rules">
+<li>Colour shows what is good and what is at risk. Everything else is neutral or Tiny Oak green.</li>
+<li>Do not use colour to tell categories, teams or people apart. Use labels, or light and dark shades of one neutral.</li>
+<li>Always put a word beside a status colour.</li>
+<li>Text needs a contrast of at least 4.5 to 1 with its background.</li>
+</ul>
+</div></section>
 
-<section id="story">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">The idea</div>
-      <h2>Why an oak</h2>
-      <p>The oak is the oldest metaphor for earned growth: nothing forces it, and nothing stops it. Tiny Oak takes performance management from an administrative ritual to an organisational capability, the same way a tiny oak becomes a mighty one.</p>
-    </div>
-    <div class="story" data-reveal>
-      <div>
-        <p><strong>The Tiny Oak transforms reviews from events to sprints that your teams run through the year.</strong> Goals set, progress logged, timely flags: small, repeated acts that ensure shared success, and performance led growth.</p>
-        <p>Every mighty oak was once an acorn that held its ground. Tiny Oak is named for the beginning of that story: the small thing, tended on a rhythm, becoming something that leads.</p>
-      </div>
-      <div>
-        <p><span class="pullnum">01 ·</span> We reward the habit, not the heroics. Consistency matters.</p>
-        <p><span class="pullnum">02 ·</span> Performance linked incentives &amp; flags converge with company goals to deliver a powerful system of accountability and deliberate growth.</p>
-        <p><span class="pullnum">03 ·</span> Continuous communication. A system that keeps you informed and ensures you succeed.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="type" class="cream"><div class="container">
+<h2>Type</h2>
+<ul class="faces">
+<li class="card"><b style="font-family:var(--serif);font-weight:500">Newsreader</b>Page titles in the app. Headings on the website.</li>
+<li class="card"><b style="font-weight:600">Lexend</b>Everything else: text, headings inside a page, buttons, tables and figures.</li>
+<li class="card"><b style="font-family:var(--mono);font-weight:500;font-size:28px">IBM Plex Mono</b>IDs and codes only.</li>
+</ul>
+<h3>Sizes in the app</h3>
+<div class="card tablewrap"><table><thead><tr><th>Use</th><th>Size</th><th>Example</th></tr></thead><tbody><tr><td>Hero</td><td class="num">34 px</td><td><span style="font-size:34px;line-height:1.2;font-family:var(--serif);font-weight:500">Quarterly goals</span></td></tr><tr><td>Page title</td><td class="num">28 px</td><td><span style="font-size:28px;line-height:1.2;font-family:var(--serif);font-weight:500">Quarterly goals</span></td></tr><tr><td>Section</td><td class="num">22 px</td><td><span style="font-size:22px;line-height:1.2;font-weight:600">Quarterly goals</span></td></tr><tr><td>Title</td><td class="num">18 px</td><td><span style="font-size:18px;line-height:1.2;font-weight:600">Quarterly goals</span></td></tr><tr><td>Body</td><td class="num">15 px</td><td><span style="font-size:15px;line-height:1.2;">Quarterly goals</span></td></tr><tr><td>Controls</td><td class="num">14 px</td><td><span style="font-size:14px;line-height:1.2;">Quarterly goals</span></td></tr><tr><td>Secondary</td><td class="num">13 px</td><td><span style="font-size:13px;line-height:1.2;">Quarterly goals</span></td></tr><tr><td>Caption</td><td class="num">12 px</td><td><span style="font-size:12px;line-height:1.2;">Quarterly goals</span></td></tr></tbody></table></div>
+<h3>Rules</h3>
+<ul class="rules">
+<li>Use four weights only: 400, 450 for body text, 500 and 600.</li>
+<li>Use sentence case. Do not use small capitals or widely spaced letters.</li>
+<li>A page opens with its title only. Do not add a line above or below it.</li>
+<li>Nothing is smaller than 12 px.</li>
+</ul>
+</div></section>
 
-<section id="logo" class="sunk">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">Identity</div>
-      <h2>The mark</h2>
-      <p>An oak, drawn simply. Use the horizontal lockup as the default; the mark alone where space is tight or the brand is already established.</p>
-    </div>
-    <div class="logo-grid" data-reveal>
-      <div class="logo-card"><img class="horiz" src="/logos/tinyoak-horizontal.svg" alt="Tiny Oak horizontal lockup"><span class="cap">Horizontal lockup · primary</span></div>
-      <div class="logo-card ink"><img class="mk mark-white" src="/logos/tinyoak-mark.svg" alt="Tiny Oak mark, reversed"><span class="cap">Mark, reversed on brand</span></div>
-    </div>
-    <div class="rules" data-reveal>
-      <div class="rule do"><b>Do</b>Give the mark clear space around it and keep it a single solid colour: brand purple, ink, or white.</div>
-      <div class="rule do"><b>Do</b>Use the mark alone once the wordmark has been seen: in avatars, favicons, and app chrome.</div>
-      <div class="rule dont"><b>Don't</b>Recolour with gradients, add shadows to the flat mark, or stretch the proportions.</div>
-      <div class="rule dont"><b>Don't</b>Set the wordmark in any face other than Barlow Condensed, or letter-space it tight.</div>
-    </div>
-  </div>
-</section>
+<section id="interface"><div class="container">
+<h2>Interface</h2>
+<div class="ui">
+<div class="card"><h3>Buttons</h3><div class="row"><span class="ab main">Submit request</span><span class="ab">Save draft</span><span class="ab">Cancel</span></div></div>
+<div class="card"><h3>Filters</h3><div class="row"><span class="ab sel">Location: All <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span><span class="ab sel">Everyone <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span></div></div>
+<div class="card"><h3>Status</h3><div class="row"><span class="st g">On track</span><span class="st r">At risk</span><span class="st b">Overdue</span><span class="st n">Draft</span></div></div>
+<div class="card"><h3>Surfaces</h3><div class="row"><span>White cards on cream, with a thin line and 8 px corners.</span></div></div>
+</div>
+<h3>Rules</h3>
+<ul class="rules">
+<li>Each screen has one main action. It is filled in green.</li>
+<li>Filters and actions stay in view while a long page scrolls.</li>
+<li>Use one dropdown style, one side panel and one pop-up everywhere.</li>
+<li>Show names in full. Do not cut them off.</li>
+</ul>
+</div></section>
 
-<section id="color">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">Colour</div>
-      <h2>Royal purple on white</h2>
-    </div>
-    <div class="swatches" data-reveal>
-      <div class="sw"><div class="chipc" style="background:#6321A9"></div><div class="meta"><div class="nm">Tiny Oak Purple</div><div class="hx">#6321A9</div><div class="role">The brand. Links, primary actions, the mark, active state.</div></div></div>
-      <div class="sw"><div class="chipc" style="background:#4A1980"></div><div class="meta"><div class="nm">Deep Oak</div><div class="hx">#4A1980</div><div class="role">Pressed and hover states.</div></div></div>
-      <div class="sw"><div class="chipc" style="background:#1c0840"></div><div class="meta"><div class="nm">Midnight Violet</div><div class="hx">#1C0840</div><div class="role">The dark end of the hero; deep backgrounds.</div></div></div>
-      <div class="sw"><div class="chipc" style="background:#1a1a1a"></div><div class="meta"><div class="nm">Ink</div><div class="hx">#1A1A1A</div><div class="role">Primary text. A near-black, never pure #000.</div></div></div>
-    </div>
-    <div class="subhead" data-reveal>Neutrals</div>
-    <div class="neutrals" data-reveal>
-      <div class="nsw"><div class="b" style="background:#ffffff;box-shadow:inset 0 0 0 1px #e6e6e6"></div><div class="m"><b>White</b>#FFFFFF</div></div>
-      <div class="nsw"><div class="b" style="background:#fafafa"></div><div class="m"><b>Mist</b>#FAFAFA</div></div>
-      <div class="nsw"><div class="b" style="background:#f1f1f1"></div><div class="m"><b>Fog</b>#F1F1F1</div></div>
-      <div class="nsw"><div class="b" style="background:#ececec"></div><div class="m"><b>Line</b>#ECECEC</div></div>
-      <div class="nsw"><div class="b" style="background:#888888"></div><div class="m"><b>Faint</b>#888888</div></div>
-      <div class="nsw"><div class="b" style="background:#555555"></div><div class="m"><b>Muted</b>#555555</div></div>
-    </div>
-    <div class="subhead" data-reveal>Semantic · state, not decoration</div>
-    <div class="neutrals" data-reveal style="grid-template-columns:repeat(4,1fr)">
-      <div class="nsw"><div class="b" style="background:#15803D"></div><div class="m"><b>Success</b>#15803D</div></div>
-      <div class="nsw"><div class="b" style="background:#B45309"></div><div class="m"><b>Warning</b>#B45309</div></div>
-      <div class="nsw"><div class="b" style="background:#B91C1C"></div><div class="m"><b>Danger</b>#B91C1C</div></div>
-      <div class="nsw"><div class="b" style="background:#1E3A8A"></div><div class="m"><b>Info</b>#1E3A8A</div></div>
-    </div>
-  </div>
-</section>
+<section id="light" class="cream"><div class="container two"><div>
+<h2>The LIGHT framework</h2>
+<p>LIGHT is a leadership ladder built on service. It has five levels, and each level is defined by who it serves.</p>
+<p>The levels share one range of neutral shades, because colour is kept for status.</p>
+</div><ul class="ladder card"><li><span class="rung" style="background:#726c5f">L</span><b>Lead</b><span>Serving a higher purpose</span></li><li><span class="rung" style="background:#5f5a4f">I</span><b>Innovate</b><span>Serving company goals</span></li><li><span class="rung" style="background:#4d4941">G</span><b>Grow</b><span>Serving clients</span></li><li><span class="rung" style="background:#3b3832">H</span><b>Hone</b><span>Serving team goals</span></li><li><span class="rung" style="background:#2a2723">T</span><b>Transform</b><span>Serving basic needs</span></li></ul></div></section>
 
-<section id="light" class="sunk">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">The framework</div>
-      <h2>LIGHT: a leadership ladder built on service.</h2>
-      <p>Tiny Oak organises leadership growth around five levels, each defined by who it serves, from keeping the business alive to serving a higher purpose. Every goal maps to a rung, and each rung carries its own colour.</p>
-    </div>
-    <div class="light" data-reveal>
-      <div class="pillar"><div class="top" style="background:var(--lead)"></div><div class="body"><div class="lg" style="color:var(--lead)">L</div><div class="nm">Lead</div><div class="sv">Serve a higher purpose</div><div class="ds">The top of the ladder signifies service to a cause.</div></div></div>
-      <div class="pillar"><div class="top" style="background:var(--innovate)"></div><div class="body"><div class="lg" style="color:var(--innovate)">I</div><div class="nm">Innovate</div><div class="sv">Serve the company</div><div class="ds">Building what moves the whole organisation forward.</div></div></div>
-      <div class="pillar"><div class="top" style="background:var(--grow)"></div><div class="body"><div class="lg" style="color:var(--grow)">G</div><div class="nm">Grow</div><div class="sv">Serve clients</div><div class="ds">Creating value clients feel, and choose to pay for.</div></div></div>
-      <div class="pillar"><div class="top" style="background:var(--hone)"></div><div class="body"><div class="lg" style="color:var(--hone)">H</div><div class="nm">Hone</div><div class="sv">Serve the team</div><div class="ds">Sharpening craft so the people around you rise.</div></div></div>
-      <div class="pillar"><div class="top" style="background:var(--transform)"></div><div class="body"><div class="lg" style="color:var(--transform)">T</div><div class="nm">Transform</div><div class="sv">Serve survival</div><div class="ds">The foundation: doing what keeps the business alive.</div></div></div>
-    </div>
-    <p class="mono" style="font-family:var(--font-mono);font-size:12px;color:var(--faint);margin-top:16px" data-reveal>Rung colours · Lead #1E3A8A · Innovate #A21CAF · Grow #15803D · Hone #B45309 · Transform #0F766E</p>
-  </div>
-</section>
-
-<section id="type">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">Typography</div>
-      <h2>Simple, readable fonts. Bold actions.</h2>
-      <p>A tall condensed display face for confidence, a plain humanist body for clarity, and a mono for anything measured. All three from Google Fonts, so they render everywhere the product and the site do.</p>
-    </div>
-    <div data-reveal>
-      <div class="type-row">
-        <div class="type-meta"><div class="fn">Barlow Condensed</div><div class="role">Display · headings · buttons</div></div>
-        <div><div class="spec-display">From tiny oaks to mighty oaks.</div><div class="glyphs">AaBbCc Gg Kk Rr 0123456789 &amp; ?!</div></div>
-      </div>
-      <div class="type-row">
-        <div class="type-meta"><div class="fn">Roboto</div><div class="role">Body · interface text</div></div>
-        <div><div class="spec-body">The body face does the quiet work: goal descriptions, update notes, the paragraphs a manager actually reads on a Monday. It stays out of the way so the content leads.</div></div>
-      </div>
-      <div class="type-row">
-        <div class="type-meta"><div class="fn">IBM Plex Mono</div><div class="role">Data · labels · eyebrows</div></div>
-        <div><div class="spec-mono">100% ON-TIME · ₹4.2 CR · 14 DAYS IDLE · #6321A9</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="voice" class="sunk">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="eyebrow">Voice &amp; tone</div>
-      <h2>Plain-spoken and grounded</h2>
-      <p>The voice and tone of Tiny Oak is modelled on a good team leader: clear, warm, and specific. We name things by what people recognise. We use active voice, and never dress up a simple idea.</p>
-    </div>
-    <div class="voice" data-reveal>
-      <div class="vcard"><h3>Grounded</h3><p>Concrete over clever. We'd rather be useful than impressive.</p><div class="vs"><div class="y"><b>Yes</b>You're 2 days from the weekly cut-off.</div><div class="n"><b>Not</b>Time is running out. Act now.</div></div></div>
-      <div class="vcard"><h3>Encouraging</h3><p>We're on the team's side. Progress is noticed; a miss is a nudge, not a verdict.</p><div class="vs"><div class="y"><b>Yes</b>Nice work, three weeks logged in a row.</div><div class="n"><b>Not</b>You have finally maintained compliance.</div></div></div>
-      <div class="vcard"><h3>Precise</h3><p>Say the number, the date, the next step. Vagueness is the enemy of trust.</p><div class="vs"><div class="y"><b>Yes</b>Log progress on 2 goals by Fri.</div><div class="n"><b>Not</b>Some items may require your attention.</div></div></div>
-    </div>
-  </div>
-</section>
-
-<footer class="site">
-  <div class="wrap">
-    <div class="brand"><span>Tiny Oak. © 2026</span></div>
-    <div class="links">
-      <a href="mailto:hello@thetinyoak.com">Contact</a>
-      <a href="/brand">Brand</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  (function(){
-    var els = document.querySelectorAll('[data-reveal]');
-    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.12 });
-    els.forEach(function(e){ io.observe(e); });
-  })();
-</script>
+<section id="voice"><div class="container">
+<h2>Voice</h2>
+<div class="card tablewrap voice"><table><thead><tr><th>Rule</th><th>Write</th><th>Do not write</th></tr></thead><tbody><tr><th scope="row">State the fact, then the action</th><td data-l="Write">The end date is before the start date. Enter a later end date.</td><td data-l="Do not write">Oops, those dates look a bit off.</td></tr><tr><th scope="row">Use whole sentences</th><td data-l="Write">This request requires your manager’s approval.</td><td data-l="Do not write">Your manager decides.</td></tr><tr><th scope="row">Give the number and the date</th><td data-l="Write">Two goals require an update by Friday, 15 January.</td><td data-l="Do not write">Some items may need your attention.</td></tr><tr><th scope="row">Name the next step</th><td data-l="Write">Could not save. Try again.</td><td data-l="Do not write">That didn’t work, give it another go.</td></tr></tbody></table></div>
+<h3>Rules</h3>
+<ul class="rules">
+<li>Write in formal, plain English, with British spelling.</li>
+<li>Do not use contractions, idioms or jokes.</li>
+<li>Keep sentences under 15 words where possible, with one idea in each.</li>
+<li>Do not use em dashes. Use a full stop, a comma or a colon.</li>
+</ul>
+</div></section>
+</main>
+<footer><div class="container">
+<a href="/" aria-label="Tiny Oak home"><img class="white" src="/assets/tinyoak-logo-horizontal.svg" alt="Tiny Oak"></a>
+<span>© <span id="year">2027</span> Tiny Oak</span>
+<nav aria-label="Footer"><a href="mailto:hello@thetinyoak.com">Contact</a><a href="/brand" aria-current="page">Brand</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body>
 </html>
